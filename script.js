@@ -4,12 +4,17 @@
 
 const nav = document.getElementById('site-nav')
 const hero = document.getElementById('top')
+const themeMeta = document.querySelector('meta[name="theme-color"]')
 const navLinks = [...nav.querySelectorAll('.site-nav__links a')]
 const navSections = navLinks.map((link) => document.querySelector(link.getAttribute('href')))
 
 function updateNav() {
   const pastHero = hero.getBoundingClientRect().bottom < 140
   nav.classList.toggle('is-visible', pastHero)
+  if (themeMeta) {
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--lavender').trim() || '#eae4fb'
+    themeMeta.content = pastHero ? bg : '#f7f5fe'
+  }
 
   let current = null
   if (pastHero) {

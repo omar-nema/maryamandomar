@@ -101,6 +101,7 @@ html::before {
   content: '';
   position: fixed;
   inset: 0;
+  min-height: 100lvh;
   z-index: -1;
   pointer-events: none;
 }
@@ -175,7 +176,7 @@ html[data-pattern='checks']::before {
   --fills: url('edge-h-fills.svg');
 }
 
-.frame__side--top { top: 0; }
+.frame__side--top { top: env(safe-area-inset-top, 0px); }
 .frame__side--bottom { bottom: 0; }
 
 .frame > span::before,
@@ -203,14 +204,18 @@ html[data-pattern='checks']::before {
   opacity: var(--edge-art);
 }
 
-/* Overlays on top of everything */
+/* Overlays on top of everything — extend across full mobile viewport behind collapsing Safari chrome */
 body::before,
 body::after,
 html::after,
 .texture-fibers {
   content: '';
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 100lvh;
   pointer-events: none;
   z-index: 50;
 }
@@ -258,6 +263,7 @@ html::after {
 body {
   overflow-x: clip;
   margin: 0;
+  min-height: 100lvh;
 }
 
 [hidden] {
@@ -266,6 +272,7 @@ body {
 
 html {
   scroll-behavior: smooth;
+  min-height: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -274,15 +281,15 @@ html {
   }
 }
 
-/* Leave room for the nav bar when jumping to a section */
+/* Leave room for the nav bar (+ iOS status bar / Dynamic Island) when jumping to a section */
 #details {
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(96px + env(safe-area-inset-top, 0px));
 }
 
 /* These sections have top padding, so pull them up by it */
 #faq,
 #things-to-do {
-  scroll-margin-top: calc(96px - clamp(96px, 11vw, 180px));
+  scroll-margin-top: calc(96px + env(safe-area-inset-top, 0px) - clamp(96px, 11vw, 180px));
 }
 
 /* ---------- Nav (appears after the opening screen) ---------- */
@@ -291,6 +298,9 @@ html {
   position: fixed;
   inset: 0 0 auto;
   z-index: 10;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   background: color-mix(in srgb, var(--lavender) 90%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -427,7 +437,9 @@ h2 {
   flex-direction: column;
   justify-content: center;
   min-height: 100svh;
-  padding: calc(var(--frame) + clamp(24px, calc(3 * var(--u)), 56px)) 0;
+  min-height: 100dvh;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--frame) + clamp(24px, calc(3 * var(--u)), 56px)) 0
+    calc(var(--frame) + clamp(24px, calc(3 * var(--u)), 56px));
 }
 
 /* Both headline lines share one size and weight */
@@ -1351,7 +1363,7 @@ h2 {
 /* ---------- Footer ---------- */
 
 .footer {
-  padding: clamp(96px, 11vw, 180px) 0 48px;
+  padding: clamp(96px, 11vw, 180px) 0 calc(48px + env(safe-area-inset-bottom, 0px));
   font-family: var(--mono);
   font-size: 12px;
   text-align: center;
@@ -1367,7 +1379,8 @@ h2 {
   .hero {
     --frame: min(var(--edge-width), 26px);
     min-height: 100svh;
-    padding: calc(var(--frame) + 28px) 0;
+    min-height: 100dvh;
+    padding: calc(env(safe-area-inset-top, 0px) + var(--frame) + 28px) 0 calc(var(--frame) + 28px);
   }
 
   .hero__card .hero__photos {
