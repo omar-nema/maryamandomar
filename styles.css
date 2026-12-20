@@ -251,11 +251,35 @@ html[data-pattern='checks']::before {
   opacity: var(--edge-art);
 }
 
+/* Phones: no card. The star border runs across the full width of the
+   screen, along the top and bottom of the opening section only. */
 @media (max-width: 640px) {
   .hero__card {
-    --frame: min(var(--edge-width), 20px);
-    width: 92vw;
-    padding: calc(var(--frame) + 28px) calc(var(--frame) + 10px);
+    --frame: min(var(--edge-width), 26px);
+    position: static;
+    width: 100%;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .frame {
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    border-radius: 0;
+  }
+
+  .frame__side--left,
+  .frame__side--right,
+  .frame__corner {
+    display: none;
+  }
+
+  .frame__side--top,
+  .frame__side--bottom {
+    left: 0;
+    right: 0;
   }
 }
 
@@ -1158,24 +1182,16 @@ h2 {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {
-  /* On phones the card fills the screen, with an even margin around it,
-     and the details only appear once you scroll */
+  /* On phones the opening section fills the screen, with the names and
+     photos centred between the top and bottom borders; the details only
+     appear once you scroll */
   .hero {
     min-height: 100svh;
-    padding: 20px 0;
-  }
-
-  /* fills the screen, up to a point: on very tall screens it stops
-     growing and sits centred, so it never turns into a long empty box */
-  .hero__card {
-    min-height: min(calc(100svh - 40px), 680px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
+    padding: calc(min(var(--edge-width), 26px) + 28px) 0;
   }
 
   .hero__card .hero__photos {
-    margin: 0;
+    margin: clamp(32px, 7svh, 64px) 0;
   }
 
   .hero__card .hero__line {
