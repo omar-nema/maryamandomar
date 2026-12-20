@@ -37,7 +37,8 @@
   /* geometric star frame around the opening card */
   --edge-art: 0.8;         /* strength of the lines */
   --edge-fill: 0.45;       /* strength of the gold shapes */
-  --edge-width: 34px;      /* thickness of the card's frame; the stars scale with it */
+  --edge-width: 24px;      /* thickness of the card's frame; the stars scale with it */
+  --card-radius: 18px;     /* roundness of the card's corners */
   --card-tint: 30%;        /* how much white is mixed into the card behind the frame */
   --card-shadow: 1;        /* strength of the card's drop shadow */
   --edge-color: #3f2f6e;
@@ -142,11 +143,10 @@ html[data-pattern='checks']::before {
   width: min(80vw, 1120px);
   padding: calc(var(--frame) + clamp(24px, calc(4.5 * var(--u)), 56px)) calc(var(--frame) + clamp(16px, 3.5vw, 56px));
   background: color-mix(in srgb, var(--paper) var(--card-tint), transparent);
-  border-radius: 4px;
+  border-radius: var(--card-radius);
   box-shadow:
-    0 1px 2px rgb(40 25 80 / calc(0.08 * var(--card-shadow))),
-    0 10px 24px -6px rgb(40 25 80 / calc(0.16 * var(--card-shadow))),
-    0 30px 60px -20px rgb(40 25 80 / calc(0.22 * var(--card-shadow)));
+    0 1px 2px rgb(40 25 80 / calc(0.05 * var(--card-shadow))),
+    0 12px 32px -12px rgb(40 25 80 / calc(0.12 * var(--card-shadow)));
 }
 
 .frame,
@@ -157,6 +157,8 @@ html[data-pattern='checks']::before {
 
 .frame {
   inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
 }
 
 .frame__side--top,
@@ -230,7 +232,8 @@ html[data-pattern='checks']::before {
 
 @media (max-width: 640px) {
   .hero__card {
-    --frame: min(var(--edge-width), 20px);
+    --frame: min(var(--edge-width), 16px);
+    --card-radius: 14px;
     width: 90vw;
     padding: calc(var(--frame) + 28px) calc(var(--frame) + 10px);
   }

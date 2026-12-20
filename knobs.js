@@ -79,7 +79,8 @@
       knobs: [
         { id: '--edge-art', label: 'Line strength', min: 0, max: 1, step: 0.01, value: 0.8 },
         { id: '--edge-fill', label: 'Gold strength', min: 0, max: 1, step: 0.01, value: 0.45 },
-        { id: '--edge-width', label: 'Frame thickness', min: 12, max: 120, step: 2, value: 34, unit: 'px' },
+        { id: '--edge-width', label: 'Frame thickness', min: 10, max: 120, step: 2, value: 24, unit: 'px' },
+        { id: '--card-radius', label: 'Corner roundness', min: 0, max: 48, step: 1, value: 18, unit: 'px' },
         { id: '--card-shadow', label: 'Card shadow', min: 0, max: 3, step: 0.1, value: 1 },
         { id: '--card-tint', label: 'Card whiteness', min: 0, max: 100, step: 1, value: 30, unit: '%' },
         { id: '--edge-color', label: 'Line colour', type: 'color', value: '#3f2f6e' },
