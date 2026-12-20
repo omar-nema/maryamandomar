@@ -742,28 +742,38 @@ h2 {
   transition: max-width 0.28s ease, opacity 0.2s ease, margin 0.28s ease;
 }
 
-.cal-chip:hover,
+@media (hover: hover) {
+  .cal-chip:hover {
+    background: rgb(58 53 80 / 0.08);
+    color: var(--ink);
+    opacity: 1;
+    padding: 0 11px 0 8px;
+  }
+
+  .cal-chip:hover .cal-chip__text {
+    max-width: 11em;
+    opacity: 1;
+    margin-left: 6px;
+  }
+}
+
 .cal-chip:focus-visible {
   background: rgb(58 53 80 / 0.08);
   color: var(--ink);
   opacity: 1;
   padding: 0 11px 0 8px;
   outline: none;
-}
-
-.cal-chip:focus-visible {
   box-shadow: 0 0 0 1.5px rgb(17 17 17 / 0.45);
 }
 
-.cal-chip:active {
-  transform: translateY(1px) scale(0.96);
-}
-
-.cal-chip:hover .cal-chip__text,
 .cal-chip:focus-visible .cal-chip__text {
   max-width: 11em;
   opacity: 1;
   margin-left: 6px;
+}
+
+.cal-chip:active {
+  transform: translateY(1px) scale(0.96);
 }
 
 /* Location: the whole block highlights on hover, and the subtle arrow
@@ -790,6 +800,10 @@ h2 {
 .location-card__name,
 .location-card__address {
   display: block;
+}
+
+.location-card__tail {
+  white-space: nowrap;
 }
 
 .maps-chip {
@@ -829,48 +843,38 @@ h2 {
   transition: max-width 0.28s ease, opacity 0.2s ease, margin 0.28s ease;
 }
 
-.location-card:hover .maps-chip,
+@media (hover: hover) {
+  .location-card:hover .maps-chip {
+    background: rgb(58 53 80 / 0.11);
+    color: var(--ink);
+    padding: 0 0.42em 0 0.32em;
+  }
+
+  .location-card:hover .maps-chip svg {
+    transform: translate(0.5px, -0.5px);
+  }
+
+  .location-card:hover .maps-chip__text {
+    max-width: 10em;
+    opacity: 1;
+    margin-left: 0.35em;
+  }
+}
+
 .location-card:focus-visible .maps-chip {
   background: rgb(58 53 80 / 0.11);
   color: var(--ink);
   padding: 0 0.42em 0 0.32em;
 }
 
-.location-card:hover .maps-chip svg,
 .location-card:focus-visible .maps-chip svg {
   transform: translate(0.5px, -0.5px);
 }
 
-.location-card:hover .maps-chip__text,
 .location-card:focus-visible .maps-chip__text {
   max-width: 10em;
   opacity: 1;
   margin-left: 0.35em;
-}
-
-/* Phones have no hover, so show subtle labels on touch devices */
-@media (hover: none) {
-  .maps-chip {
-    padding: 0 0.42em 0 0.32em;
-  }
-
-  .maps-chip__text {
-    max-width: 10em;
-    opacity: 0.85;
-    margin-left: 0.35em;
-  }
-
-  .cal-chip {
-    background: rgb(58 53 80 / 0.06);
-    padding: 0 10px 0 8px;
-    opacity: 0.85;
-  }
-
-  .cal-chip__text {
-    max-width: 11em;
-    opacity: 1;
-    margin-left: 6px;
-  }
 }
 
 .visually-hidden {
@@ -1310,9 +1314,10 @@ h2 {
     }
   }
 
-  .hero__card .hero__photo--wide { width: 118px; }
-  .hero__card .hero__photo--center { width: 112px; }
-  .hero__card .hero__photo--tall { width: 94px; }
+  /* bigger photos on phones, sized to the screen and overlapping a little more */
+  .hero__card .hero__photo--wide { width: 35vw; margin-right: -3.5vw; }
+  .hero__card .hero__photo--center { width: 33vw; }
+  .hero__card .hero__photo--tall { width: 28vw; margin-left: -2.5vw; }
 
   /* softer texture on small screens, where it reads stronger */
   :root {
