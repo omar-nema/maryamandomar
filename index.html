@@ -125,8 +125,7 @@
           RSVP
         </button>
 
-        <!-- Replies are only saved in the guest's own browser for now.
-             Point this form at a real service (Formspree, Google Forms…) before sharing. -->
+        <!-- Replies save locally and can silently POST to a Google Form (see GOOGLE_FORM in script.js). -->
         <form class="rsvp__form" id="rsvp-form" hidden>
           <label>
             Your name
@@ -137,20 +136,39 @@
             <input name="email" type="email" required autocomplete="email" />
           </label>
 
-          <fieldset>
+          <fieldset class="full">
             <legend>Will you be there?</legend>
             <label class="choice"><input type="radio" name="attending" value="yes" checked /> Joyfully yes</label>
             <label class="choice"><input type="radio" name="attending" value="no" /> Sadly no</label>
           </fieldset>
 
-          <label>
-            How many in your party?
-            <input name="guests" type="number" min="1" max="10" value="1" />
-          </label>
-          <label>
-            Dietary needs
-            <input name="dietary" placeholder="Optional" />
-          </label>
+          <div class="rsvp__attending-fields" id="rsvp-attending-fields">
+            <fieldset>
+              <legend>Bringing a plus-one?</legend>
+              <label class="choice"><input type="radio" name="plusOne" value="no" checked /> No</label>
+              <label class="choice"><input type="radio" name="plusOne" value="yes" /> Yes</label>
+            </fieldset>
+            <label class="rsvp__conditional" id="plus-one-name-field" hidden>
+              Plus-one's name
+              <input name="plusOneName" autocomplete="off" />
+            </label>
+
+            <fieldset>
+              <legend>Bringing kids?</legend>
+              <label class="choice"><input type="radio" name="hasKids" value="no" checked /> No</label>
+              <label class="choice"><input type="radio" name="hasKids" value="yes" /> Yes</label>
+            </fieldset>
+            <label class="rsvp__conditional" id="kids-names-field" hidden>
+              Kid(s)' name(s)
+              <input name="kidsNames" autocomplete="off" />
+            </label>
+
+            <label class="full">
+              Dietary needs
+              <input name="dietary" placeholder="Optional" />
+            </label>
+          </div>
+
           <label class="full">
             A note for us
             <textarea name="note" rows="3" placeholder="Optional"></textarea>

@@ -44,13 +44,93 @@ updateNav()
 document.getElementById('print').addEventListener('click', () => window.print())
 
 // ---------- RSVP ----------
-// Replies are only kept in this browser (localStorage) for now.
+// Replies are saved in this browser and, once GOOGLE_FORM below is filled in,
+// silently submitted to a Google Form (and its linked Google Sheet) behind the scenes.
+//
+// How to connect your Google Form:
+// 1. Create a Google Form with Short Answer fields matching the keys below.
+//    (Turn OFF "Limit to 1 response" and "Require sign-in".)
+// 2. Click ⋮ → "Get pre-filled link", type dummy text into each field, click "Get link".
+// 3. Copy the form ID into actionUrl (ending in /formResponse) and each `entry.XXXXXXX` below.
+const GOOGLE_FORM = {
+  actionUrl: '', // e.g. 'https://docs.google.com/forms/d/e/1FAIpQL.../formResponse'
+  fields: {
+    name: '', // e.g. 'entry.111111111'
+    email: '',
+    attending: '',
+    plusOne: '',
+    plusOneName: '',
+    hasKids: '',
+    kidsNames: '',
+    dietary: '',
+    note: '',
+  },
+}
 
 const RSVP_KEY = 'wedding-rsvp'
 const rsvpToggle = document.getElementById('rsvp-toggle')
 const rsvpForm = document.getElementById('rsvp-form')
+const rsvpSubmit = rsvpForm.querySelector('.rsvp__submit')
 const rsvpThanks = document.getElementById('rsvp-thanks')
 const rsvpThanksTitle = document.getElementById('rsvp-thanks-title')
+const attendingFields = document.getElementById('rsvp-attending-fields')
+const plusOneNameField = document.getElementById('plus-one-name-field')
+const plusOneNameInput = plusOneNameField.querySelector('input')
+const kidsNamesField = document.getElementById('kids-names-field')
+const kidsNamesInput = kidsNamesField.querySelector('input')
+
+function syncRsvpFields() {
+  const attending = rsvpForm.elements.attending.value === 'yes'
+  attendingFields.hidden = !attending
+
+  const hasPlusOne = attending && rsvpForm.elements.plusOne.value === 'yes'
+  plusOneNameField.hidden = !hasPlusOne
+  plusOneNameInput.required = hasPlusOne
+  if (!hasPlusOne) plusOneNameInput.value = ''
+
+  const hasKids = attending && rsvpForm.elements.hasKids.value === 'yes'
+  kidsNamesField.hidden = !hasKids
+  kidsNamesInput.required = hasKids
+  if (!hasKids) kidsNamesInput.value = ''
+}
+
+function populateRsvpForm(reply) {
+  if (!reply) return
+  rsvpForm.elements.name.value = reply.name || ''
+  rsvpForm.elements.email.value = reply.email || ''
+  rsvpForm.elements.attending.value = reply.attending === 'no' ? 'no' : 'yes'
+  rsvpForm.elements.plusOne.value = reply.plusOne === 'yes' ? 'yes' : 'no'
+  rsvpForm.elements.plusOneName.value = reply.plusOneName || ''
+  rsvpForm.elements.hasKids.value = reply.hasKids === 'yes' ? 'yes' : 'no'
+  rsvpForm.elements.kidsNames.value = reply.kidsNames || ''
+  rsvpForm.elements.dietary.value = reply.dietary || ''
+  rsvpForm.elements.note.value = reply.note || ''
+  syncRsvpFields()
+}
+
+async function submitToGoogleForm(reply) {
+  if (!GOOGLE_FORM.actionUrl) return
+  const payload = new URLSearchParams()
+  const values = {
+    name: reply.name,
+    email: reply.email,
+    attending: reply.attending === 'yes' ? 'Joyfully yes' : 'Sadly no',
+    plusOne: reply.attending === 'yes' ? (reply.plusOne === 'yes' ? 'Yes' : 'No') : '',
+    plusOneName: reply.attending === 'yes' && reply.plusOne === 'yes' ? reply.plusOneName : '',
+    hasKids: reply.attending === 'yes' ? (reply.hasKids === 'yes' ? 'Yes' : 'No') : '',
+    kidsNames: reply.attending === 'yes' && reply.hasKids === 'yes' ? reply.kidsNames : '',
+    dietary: reply.attending === 'yes' ? reply.dietary : '',
+    note: reply.note,
+  }
+  Object.entries(GOOGLE_FORM.fields).forEach(([key, entryId]) => {
+    if (entryId) payload.append(entryId, values[key] ?? '')
+  })
+  await fetch(GOOGLE_FORM.actionUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: payload,
+  })
+}
 
 function showThanks(reply) {
   const first = reply.name.split(' ')[0]
@@ -61,28 +141,50 @@ function showThanks(reply) {
   rsvpThanks.hidden = false
 }
 
+rsvpForm.addEventListener('change', syncRsvpFields)
+
 rsvpToggle.addEventListener('click', () => {
   const open = rsvpForm.hidden
   rsvpForm.hidden = !open
   rsvpToggle.setAttribute('aria-expanded', String(open))
 })
 
-rsvpForm.addEventListener('submit', (e) => {
+rsvpForm.addEventListener('submit', async (e) => {
   e.preventDefault()
   const data = new FormData(rsvpForm)
+  const attending = data.get('attending') === 'no' ? 'no' : 'yes'
+  const plusOne = attending === 'yes' && data.get('plusOne') === 'yes' ? 'yes' : 'no'
+  const hasKids = attending === 'yes' && data.get('hasKids') === 'yes' ? 'yes' : 'no'
   const reply = {
     name: String(data.get('name')).trim(),
     email: String(data.get('email')).trim(),
-    attending: data.get('attending') === 'no' ? 'no' : 'yes',
-    guests: Number(data.get('guests') || 1),
-    dietary: String(data.get('dietary') || '').trim(),
+    attending,
+    plusOne,
+    plusOneName: plusOne === 'yes' ? String(data.get('plusOneName') || '').trim() : '',
+    hasKids,
+    kidsNames: hasKids === 'yes' ? String(data.get('kidsNames') || '').trim() : '',
+    dietary: attending === 'yes' ? String(data.get('dietary') || '').trim() : '',
     note: String(data.get('note') || '').trim(),
   }
+
+  rsvpSubmit.disabled = true
+  rsvpSubmit.textContent = 'Sending…'
+  try {
+    await submitToGoogleForm(reply)
+  } catch (err) {
+    console.error('Google Form submission failed:', err)
+  } finally {
+    rsvpSubmit.disabled = false
+    rsvpSubmit.textContent = 'Send reply'
+  }
+
   localStorage.setItem(RSVP_KEY, JSON.stringify(reply))
   showThanks(reply)
 })
 
 document.getElementById('rsvp-change').addEventListener('click', () => {
+  const prev = localStorage.getItem(RSVP_KEY)
+  if (prev) populateRsvpForm(JSON.parse(prev))
   localStorage.removeItem(RSVP_KEY)
   rsvpThanks.hidden = true
   rsvpToggle.hidden = false
@@ -90,6 +192,7 @@ document.getElementById('rsvp-change').addEventListener('click', () => {
   rsvpToggle.setAttribute('aria-expanded', 'true')
 })
 
+syncRsvpFields()
 const savedReply = localStorage.getItem(RSVP_KEY)
 if (savedReply) showThanks(JSON.parse(savedReply))
 

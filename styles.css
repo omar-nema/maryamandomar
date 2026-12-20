@@ -904,6 +904,33 @@ h2 {
   height: 18px;
 }
 
+.rsvp__attending-fields {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+  align-items: start;
+}
+
+.rsvp__attending-fields > fieldset {
+  grid-column: 1;
+}
+
+.rsvp__conditional {
+  grid-column: 2;
+}
+
+@media (max-width: 640px) {
+  .rsvp__attending-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .rsvp__attending-fields > fieldset,
+  .rsvp__conditional {
+    grid-column: 1;
+  }
+}
+
 .rsvp__form .full,
 .rsvp__submit {
   grid-column: 1 / -1;
