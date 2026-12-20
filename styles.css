@@ -34,14 +34,11 @@
   --pattern-size: 22px;
   --pattern-color: #111111;
 
-  /* geometric star frame around the opening card */
+  /* geometric star borders along the top and bottom of the opening section */
   --edge-art: 0.8;         /* strength of the lines */
   --edge-fill: 0.45;       /* strength of the gold shapes */
-  --edge-width: 34px;      /* thickness of the card's frame; the stars scale with it */
+  --edge-width: 34px;      /* thickness of the star borders; the stars scale with it */
   --hero-light: 65%;       /* how much white is mixed into the opening section's background */
-  --card-radius: 0px;      /* roundness of the card's corners */
-  --card-tint: 30%;        /* how much white is mixed into the card behind the frame */
-  --card-shadow: 1.6;      /* strength of the card's drop shadow */
   --edge-color: #3f2f6e;
   --edge-accent: #c9a24a;
 
@@ -153,23 +150,10 @@ html[data-pattern='checks']::before {
   mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
 }
 
-/* The opening screen is a card framed by a geometric star border.
-   Each piece of the frame is an SVG used as a mask: lines are painted in
-   --edge-color and the shapes in --edge-accent. Strips use "round" so the
-   stars always fit a whole number of times between the corners. */
-.hero__card {
-  --frame: var(--edge-width);
-  position: relative;
-  align-self: center;
-  width: min(86vw, 1240px);
-  padding: calc(var(--frame) + clamp(24px, calc(4.5 * var(--u)), 56px)) calc(var(--frame) + clamp(16px, 3.5vw, 56px));
-  background: color-mix(in srgb, var(--paper) var(--card-tint), var(--lavender));
-  border-radius: var(--card-radius);
-  box-shadow:
-    0 1px 2px rgb(40 25 80 / calc(0.05 * var(--card-shadow))),
-    0 12px 32px -12px rgb(40 25 80 / calc(0.12 * var(--card-shadow)));
-}
-
+/* Opening section: the geometric star border runs the full width of the
+   window along its top and bottom edges. Each strip is an SVG used as a
+   mask: lines are painted in --edge-color and the shapes in --edge-accent,
+   and "round" makes the stars fit a whole number of times across. */
 .frame,
 .frame > span {
   position: absolute;
@@ -177,64 +161,32 @@ html[data-pattern='checks']::before {
 }
 
 .frame {
-  inset: 0;
-  border-radius: inherit;
-  overflow: hidden;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
 }
 
-.frame__side--top,
-.frame__side--bottom {
-  left: var(--frame);
-  right: var(--frame);
+.frame__side {
+  left: 0;
+  right: 0;
   height: var(--frame);
   --lines: url('edge-h-lines.svg');
   --fills: url('edge-h-fills.svg');
-  --mask-size: auto 100%;
-  --mask-repeat: round no-repeat;
 }
 
 .frame__side--top { top: 0; }
 .frame__side--bottom { bottom: 0; }
-
-.frame__side--left,
-.frame__side--right {
-  top: var(--frame);
-  bottom: var(--frame);
-  width: var(--frame);
-  --lines: url('edge-lines.svg');
-  --fills: url('edge-fills.svg');
-  --mask-size: 100% auto;
-  --mask-repeat: no-repeat round;
-}
-
-.frame__side--left { left: 0; }
-.frame__side--right { right: 0; }
-
-.frame__corner {
-  width: var(--frame);
-  height: var(--frame);
-  --lines: url('corner-lines.svg');
-  --fills: url('corner-fills.svg');
-  --mask-size: 100% 100%;
-  --mask-repeat: no-repeat;
-}
-
-.frame__corner--tl { top: 0; left: 0; }
-.frame__corner--tr { top: 0; right: 0; }
-.frame__corner--bl { bottom: 0; left: 0; }
-.frame__corner--br { bottom: 0; right: 0; }
 
 .frame > span::before,
 .frame > span::after {
   content: '';
   position: absolute;
   inset: 0;
-  -webkit-mask-size: var(--mask-size);
-  mask-size: var(--mask-size);
-  -webkit-mask-repeat: var(--mask-repeat);
-  mask-repeat: var(--mask-repeat);
-  -webkit-mask-position: 0 0;
-  mask-position: 0 0;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+  -webkit-mask-repeat: round no-repeat;
+  mask-repeat: round no-repeat;
 }
 
 .frame > span::before {
@@ -249,38 +201,6 @@ html[data-pattern='checks']::before {
   mask-image: var(--lines);
   background: var(--edge-color);
   opacity: var(--edge-art);
-}
-
-/* Phones: no card. The star border runs across the full width of the
-   screen, along the top and bottom of the opening section only. */
-@media (max-width: 640px) {
-  .hero__card {
-    --frame: min(var(--edge-width), 26px);
-    position: static;
-    width: 100%;
-    padding: 0;
-    background: none;
-    box-shadow: none;
-    border-radius: 0;
-  }
-
-  .frame {
-    left: calc(50% - 50vw);
-    right: calc(50% - 50vw);
-    border-radius: 0;
-  }
-
-  .frame__side--left,
-  .frame__side--right,
-  .frame__corner {
-    display: none;
-  }
-
-  .frame__side--top,
-  .frame__side--bottom {
-    left: 0;
-    right: 0;
-  }
 }
 
 /* Overlays on top of everything */
@@ -500,20 +420,21 @@ h2 {
 
 .hero {
   /* sizing unit for the opening screen: the smaller of width and height,
-     so the card fits on wide-but-short laptop screens */
-  --u: min(1vw, 1.22vh);
+     so everything fits on wide-but-short laptop screens */
+  --u: min(1.1vw, 1.45vh);
+  --frame: var(--edge-width);
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-height: 100svh;
-  padding: clamp(24px, calc(3 * var(--u)), 56px) 0;
+  padding: calc(var(--frame) + clamp(24px, calc(3 * var(--u)), 56px)) 0;
 }
 
 /* Both headline lines share one size and weight */
 .hero__line {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(24px, calc(5.2 * var(--u)), 78px);
+  font-size: clamp(24px, calc(5.8 * var(--u)), 96px);
   font-weight: var(--display-weight);
   line-height: 1.05;
   letter-spacing: 0;
@@ -533,7 +454,7 @@ h2 {
 }
 
 .hero__photo--wide {
-  width: clamp(110px, calc(21 * var(--u)), 310px);
+  width: clamp(110px, calc(23 * var(--u)), 380px);
   margin-top: clamp(24px, calc(4 * var(--u)), 56px);
   margin-right: -14px;
 }
@@ -545,7 +466,7 @@ h2 {
 .hero__photo--center {
   position: relative;
   z-index: 1;
-  width: clamp(105px, calc(19 * var(--u)), 280px);
+  width: clamp(105px, calc(21 * var(--u)), 345px);
 }
 
 .polaroid.hero__photo--center img {
@@ -553,7 +474,7 @@ h2 {
 }
 
 .hero__photo--tall {
-  width: clamp(88px, calc(15 * var(--u)), 220px);
+  width: clamp(88px, calc(17 * var(--u)), 280px);
   margin-top: clamp(32px, calc(5 * var(--u)), 72px);
   margin-left: -14px;
 }
@@ -658,8 +579,8 @@ h2 {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--ink-soft);
-  opacity: 0.56;
+  color: var(--ink);
+  opacity: 0.72;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
 }
@@ -676,7 +597,7 @@ h2 {
   height: 17px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.35;
+  stroke-width: 1.45;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -706,8 +627,8 @@ h2 {
   padding: 0 7px;
   border-radius: 999px;
   background: transparent;
-  color: var(--ink-soft);
-  opacity: 0.62;
+  color: var(--ink);
+  opacity: 0.76;
   text-decoration: none;
   transform: translateY(1px);
   transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, padding 0.25s ease, transform 0.15s ease;
@@ -725,7 +646,7 @@ h2 {
   height: 16px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.35;
+  stroke-width: 1.45;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -813,8 +734,8 @@ h2 {
   padding: 0 0.28em;
   margin-left: 0.35em;
   vertical-align: 0.04em;
-  background: rgb(58 53 80 / 0.06);
-  color: var(--ink-soft);
+  background: rgb(58 53 80 / 0.085);
+  color: var(--ink);
   border-radius: 999px;
   transition: background-color 0.2s ease, color 0.2s ease, padding 0.28s ease;
 }
@@ -825,7 +746,7 @@ h2 {
   height: 0.56em;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 1.65;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: transform 0.2s ease;
@@ -1026,7 +947,8 @@ h2 {
 }
 
 .faq__heading,
-.things__heading {
+.things__heading,
+.game__heading {
   display: inline-flex;
   align-items: flex-end;
   flex-wrap: wrap;
@@ -1034,7 +956,8 @@ h2 {
 }
 
 .faq__smiski,
-.things__smiski {
+.things__smiski,
+.game__smiski {
   width: clamp(44px, 4.6vw, 60px);
   height: clamp(44px, 4.6vw, 60px);
   flex-shrink: 0;
@@ -1044,18 +967,21 @@ h2 {
 }
 
 .faq__smiski:hover,
-.things__smiski:hover {
+.things__smiski:hover,
+.game__smiski:hover {
   transform: translateY(-2px) rotate(-4deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .faq__smiski,
-  .things__smiski {
+  .things__smiski,
+  .game__smiski {
     transition: none;
   }
 
   .faq__smiski:hover,
-  .things__smiski:hover {
+  .things__smiski:hover,
+  .game__smiski:hover {
     transform: none;
   }
 }
@@ -1112,8 +1038,8 @@ h2 {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--ink-soft);
-  opacity: 0.62;
+  color: var(--ink);
+  opacity: 0.78;
   transform: translateY(-0.5px);
 }
 
@@ -1122,7 +1048,7 @@ h2 {
   height: 18px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.3;
+  stroke-width: 1.45;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1296,8 +1222,9 @@ h2 {
      photos centred between the top and bottom borders; the details only
      appear once you scroll */
   .hero {
+    --frame: min(var(--edge-width), 26px);
     min-height: 100svh;
-    padding: calc(min(var(--edge-width), 26px) + 28px) 0;
+    padding: calc(var(--frame) + 28px) 0;
   }
 
   .hero__card .hero__photos {
