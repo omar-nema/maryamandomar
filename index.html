@@ -229,59 +229,251 @@
           </div>
         </div>
 
-        <!-- Collegiate Gothic skyline in the spirit of Princeton's campus (original line drawing) -->
-        <svg class="skyline" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-          <g>
-            <!-- trees, left -->
-            <path d="M30 310v-40M70 310v-30" />
-            <path d="M30 272c-18 0-24-16-16-28-6-14 8-28 22-22 10-12 30-4 28 12 14 8 6 30-10 30-4 8-18 10-24 8z" />
-            <path d="M70 282c-14 0-18-12-12-21-4-10 6-20 16-16 8-9 22-3 20 9 10 6 4 22-8 22-3 6-13 7-16 6z" />
+        <!-- Princeton University architectural skyline: Nassau Hall, University Chapel, Cleveland Tower, Blair Arch & campus elms -->
+        <svg class="skyline" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <!-- Distant campus foliage & atmospheric horizon wash -->
+          <g class="skyline__back">
+            <path d="M12 320v-44c18-18 46-22 68-8 14-14 40-12 52 4 12-10 26-8 36 2v46z" />
+            <path d="M412 320v-74c14-14 34-14 46-2 10-8 24-6 32 4v72z" />
+            <path d="M666 320v-86c16-14 42-16 58-2 14-10 34-8 44 6v82z" />
+            <path d="M906 320v-68c16-16 40-16 54-2 12-10 30-8 40 4v66z" />
+            <path d="M1058 320v-58c16-18 46-20 66-6 16-12 42-10 56 8v56z" />
+          </g>
 
-            <!-- hall with a cupola -->
-            <path d="M100 310V200h320v110" />
-            <path d="M94 200l36-26h260l36 26z" />
-            <path d="M245 174v-22h30v22M250 152v-24h20v24M247 128q13-24 26 0M260 104V86" />
-            <path d="M252 310v-22q8-12 16 0v22" />
-            <g><rect x="118" y="216" width="12" height="20"/><rect x="118" y="258" width="12" height="20"/><rect x="144" y="216" width="12" height="20"/><rect x="144" y="258" width="12" height="20"/><rect x="170" y="216" width="12" height="20"/><rect x="170" y="258" width="12" height="20"/><rect x="196" y="216" width="12" height="20"/><rect x="196" y="258" width="12" height="20"/><rect x="222" y="216" width="12" height="20"/><rect x="222" y="258" width="12" height="20"/><rect x="282" y="216" width="12" height="20"/><rect x="282" y="258" width="12" height="20"/><rect x="308" y="216" width="12" height="20"/><rect x="308" y="258" width="12" height="20"/><rect x="334" y="216" width="12" height="20"/><rect x="334" y="258" width="12" height="20"/><rect x="360" y="216" width="12" height="20"/><rect x="360" y="258" width="12" height="20"/><rect x="386" y="216" width="12" height="20"/><rect x="386" y="258" width="12" height="20"/></g>
+          <!-- Soft tonal facade & roof washes (paper-light facades, cool plum shadows) -->
+          <g class="skyline__wash">
+            <!-- Nassau Hall facade & slate roof -->
+            <rect x="164" y="196" width="260" height="124" class="skyline__light" />
+            <path d="M156 196l30-32h216l30 32z" class="skyline__shade" />
+            <path d="M252 196l42-30 42 30z" class="skyline__light" />
+            <path d="M278 114q6-18 16-24 10 6 16 24z" class="skyline__shade" />
+            <path d="M281 320v-32a13 13 0 0 1 26 0v32z" class="skyline__deep" />
 
-            <!-- low hall leading to the tower -->
-            <path d="M440 310V222h80M440 222l40-42 40 42" />
-            <path d="M462 300v-34q8-14 16 0v34M486 300v-34q8-14 16 0v34" />
+            <!-- Princeton University Chapel facade, roof & great window -->
+            <path d="M462 320V178l52-60 52 60v142z" class="skyline__light" />
+            <path d="M454 320V178h14v142zm106 0V178h14v142z" class="skyline__shade" />
+            <path d="M484 252v-48q30-42 60 0v48z" class="skyline__deep" />
+            <path d="M496 320v-30q18-24 36 0v30z" class="skyline__deep" />
 
-            <!-- tall Gothic tower -->
-            <path d="M520 310V72h80v238" />
-            <path d="M516 72v-12h10v8h10v-8h10v8h10v-8h10v8h10v-8h10v8h10v-8h10v12" />
-            <path d="M516 60V40l5-12 5 12v20M594 60V40l5-12 5 12v20" />
-            <path d="M545 200v-56q15-26 30 0v56M560 118v82M545 170h30" />
-            <path d="M548 102v-14q12-18 24 0v14" />
-            <path d="M546 300v-50q14-24 28 0v50" />
+            <!-- Cleveland / Holder Tower -->
+            <rect x="584" y="64" width="80" height="256" class="skyline__light" />
+            <path d="M577 320V64h8v256zm86 0V64h8v256z" class="skyline__shade" />
+            <path d="M598 192v-40q12-16 24 0v40zm28 0v-40q12-16 24 0v40z" class="skyline__deep" />
+            <path d="M599 124v-28q8-12 16 0v28zm17 0v-28q8-12 16 0v28zm17 0v-28q8-12 16 0v28z" class="skyline__deep" />
+            <path d="M606 320v-36q18-24 36 0v36z" class="skyline__deep" />
 
-            <!-- crenellated wing -->
-            <path d="M600 310V214h100v96" />
-            <path d="M600 214v-10h10v6h10v-6h10v6h10v-6h10v6h10v-6h10v6h10v-6h10v6h10v10" />
-            <path d="M616 290v-44q9-16 18 0v44M650 290v-44q9-16 18 0v44" />
+            <!-- Blair Hall, cloister & Blair Arch -->
+            <path d="M674 320V208h62v112z" class="skyline__light" />
+            <path d="M670 208l32-26h34v26z" class="skyline__shade" />
+            <rect x="736" y="146" width="130" height="174" class="skyline__light" />
+            <rect x="736" y="128" width="22" height="192" class="skyline__shade" />
+            <rect x="844" y="132" width="22" height="188" class="skyline__shade" />
+            <!-- Blair Arch shadowed passage -->
+            <path d="M766 320v-44q35-38 70 0v44z" class="skyline__deep" />
+            <!-- Right Blair wing & roof -->
+            <rect x="866" y="200" width="62" height="120" class="skyline__light" />
+            <path d="M866 200l24-28h38v28z" class="skyline__shade" />
 
-            <!-- archway building -->
-            <path d="M760 310V176h200v134" />
-            <path d="M830 310v-46q30-46 60 0v46" />
-            <path d="M820 176v-52h80v52" />
-            <path d="M816 124v-10h10v6h10v-6h12v6h12v-6h12v6h12v-6h10v6h10v10" />
-            <path d="M816 114V96l4-10 4 10v18M896 114V96l4-10 4 10v18" />
-            <path d="M848 168v-26q12-18 24 0v26" />
-            <path d="M778 290v-48q10-18 20 0v48M922 290v-48q10-18 20 0v48M778 222v-26q10-16 20 0v26M922 222v-26q10-16 20 0v26" />
+            <!-- East Pyne / Mathey Tudor gabled hall -->
+            <path d="M936 320V212l38-42 38 42v108z" class="skyline__light" />
+            <path d="M1006 320V226l32-34 32 34v94z" class="skyline__light" />
+            <path d="M974 170l38 42h-16l-22-26z" class="skyline__shade" />
+            <path d="M1038 192l32 34h-14l-18-20z" class="skyline__shade" />
+            <path d="M960 320v-30q14-18 28 0v30z" class="skyline__deep" />
+          </g>
 
-            <!-- gabled houses -->
-            <path d="M980 310V230l35-40 35 40v80M1050 310V244l30-32 30 32v66" />
-            <path d="M1030 214v-30h10v42M1092 218v-20h9v30" />
-            <path d="M1000 300v-30h14v30M1022 258h14v18h-14zM1070 300v-26h14v26M1092 262h12v16h-12z" />
+          <!-- Primary architectural linework -->
+          <g class="skyline__ink">
+            <!-- Far-left campus elm grove & FitzRandolph wrought-iron fence -->
+            <path d="M56 320v-72M56 262l-12-13M56 258l13-13" />
+            <path d="M36 270c-16 0-22-14-16-26-5-13 6-26 20-24 6-14 26-16 36-4 14-4 26 8 22 22 10 9 4 28-12 28-5 7-18 8-28 5-8 4-16 3-22-1z" />
+            <path d="M102 320v-48M102 280l-8-9M102 278l9-9" />
+            <path d="M88 282c-11-1-15-11-10-19-4-10 6-18 16-15 7-9 22-6 23 6 9 6 6 22-6 24-5 5-16 6-23 4z" />
+            <!-- Stone gate pier & wrought-iron fence -->
+            <path d="M124 320v-48h12v48m-14-48h16m-14-4h12l-2-4h-8z" />
+            <circle cx="130" cy="261" r="3" />
+            <path d="M136 284h28m-28 28h28" />
 
-            <!-- trees, right -->
-            <path d="M1150 310v-36M1182 310v-26" />
-            <path d="M1150 276c-16 0-22-14-14-25-5-12 7-25 20-20 9-11 27-4 25 11 12 7 5 27-9 27-4 7-16 9-22 7z" />
-            <path d="M1182 286c-12 0-16-11-10-19-4-9 5-18 14-15 7-8 20-3 18 8 9 5 4 20-7 20-3 5-12 7-15 6z" />
+            <!-- NASSAU HALL (1756) -->
+            <path d="M164 320V196h260v124" />
+            <path d="M156 196l30-32h216l30 32z" />
+            <!-- Central pavilion & pediment -->
+            <path d="M256 320V196m76 0v124" />
+            <path d="M252 196l42-30 42 30" />
+            <!-- Iconic Nassau Hall octagonal cupola & clock tower -->
+            <path d="M277 166v-22h34v22" />
+            <path d="M274 144h40" />
+            <path d="M280 144v-30h28v30" />
+            <path d="M276 114h36" />
+            <path d="M278 114q6-18 16-24 10 6 16 24" />
+            <path d="M294 90V72m-4 6h8" />
+            <!-- Central arched Georgian entrance & steps -->
+            <path d="M281 320v-32a13 13 0 0 1 26 0v32" />
+            <path d="M274 320v-4h40v4m-36-4v-4h32v4" />
+            <!-- Flanking Nassau Hall tiger plinths -->
+            <path d="M266 320v-10h9v10m43 0v-10h9v10" />
+            <!-- Roof dormers -->
+            <path d="M196 184v-12l6-6 6 6v12m26 0v-12l6-6 6 6v12m112 0v-12l6-6 6 6v12m26 0v-12l6-6 6 6v12" />
 
-            <!-- ground -->
-            <path d="M0 310h1200" />
+            <!-- Lush tree between Nassau Hall & University Chapel -->
+            <path d="M438 320v-62M438 268l-8-9M438 265l8-8" />
+            <path d="M426 270c-10-4-12-16-6-24-2-11 9-20 20-16 8-8 22-4 22 8 8 6 6 20-4 26-8 6-22 8-32 6z" />
+
+            <!-- PRINCETON UNIVERSITY CHAPEL -->
+            <path d="M462 320V178l52-60 52 60v142" />
+            <path d="M514 118v-14m-4 5h8" />
+            <!-- Stepped buttresses & flush corner pinnacles -->
+            <path d="M454 320V178h8M454 178l4-26 4 26M458 152v-6" />
+            <path d="M566 178h8v142M566 178l4-26 4 26M570 152v-6" />
+            <path d="M454 224h8m-8 46h8m104-46h8m-8 46h8" />
+            <!-- Great West Gothic Window & Rose Window -->
+            <path d="M484 252v-48q30-42 60 0v48z" />
+            <circle cx="514" cy="197" r="13" />
+            <!-- Recessed Gothic cathedral portal -->
+            <path d="M492 320v-32q22-28 44 0v32" />
+            <path d="M496 320v-30q18-24 36 0v30" />
+
+            <!-- CLEVELAND / HOLDER TOWER (Grand Centerpiece) -->
+            <path d="M584 320V64h80v256" />
+            <!-- Stepped outer buttresses -->
+            <path d="M577 320V64h7m80 0h7v256" />
+            <path d="M577 132h94m-94 66h94m-94 60h94" />
+            <!-- Symmetric crenellated parapet & 4 corner octagonal spirelets -->
+            <path d="M590 64v-8h8v5h8v-5h8v5h8v-5h8v5h8v-5h8v5h12v3" />
+            <path d="M578 64V42l6-18 6 18v22M584 24v-5" />
+            <path d="M658 64V42l6-18 6 18v22M664 24v-5" />
+            <path d="M600 56v-10l4-12 4 12v10M640 56v-10l4-12 4 12v10" />
+            <!-- Upper belfry triplet arches -->
+            <path d="M599 124v-28q8-12 16 0v28m1 0v-28q8-12 16 0v28m1 0v-28q8-12 16 0v28" />
+            <!-- Grand paired belfry lancets -->
+            <path d="M598 192v-40q12-16 24 0v40m4 0v-40q12-16 24 0v40" />
+            <!-- Mid-lower lancets -->
+            <path d="M602 250v-34q8-12 16 0v34m12 0v-34q8-12 16 0v34" />
+            <!-- Base Gothic archway -->
+            <path d="M606 320v-36q18-24 36 0v36" />
+
+            <!-- BLAIR HALL & BLAIR ARCH -->
+            <!-- Connecting cloister wing -->
+            <path d="M674 320V208h62" />
+            <path d="M670 208l32-26h34" />
+            <path d="M674 208v-8h9v5h9v-5h9v5h9v-5h9v5h9v-5h8v8" />
+            <path d="M690 250v-22q7-10 14 0v22m14 0v-22q7-10 14 0v22" />
+            <path d="M690 304v-30q7-10 14 0v30m14 0v-30q7-10 14 0v30" />
+
+            <!-- Blair Arch central block & asymmetric twin turrets -->
+            <path d="M736 320V146h130v174" />
+            <path d="M736 146v-18h22v192m86 0V132h22v14" />
+            <!-- Left turret pointed spirelet & right turret crenellation -->
+            <path d="M736 128l11-20 11 20m-11-20v-9" />
+            <path d="M844 132v-8h6v4h6v-4h5v4h5v-4h0v8" />
+            <path d="M855 124v-14" />
+            <!-- Central parapet crenellation -->
+            <path d="M758 146v-8h9v5h9v-5h9v5h9v-5h9v5h9v-5h9v5h9v-5h9v5h5v3" />
+            <!-- Iconic Blair Arch wide Tudor archway & Blair Steps -->
+            <path d="M762 320v-46q39-44 78 0v46" />
+            <path d="M766 320v-44q35-38 70 0v44" />
+            <!-- Oriel bay window above Blair Arch -->
+            <path d="M782 224v-34h38v34l-6 8h-26z" />
+            <path d="M780 190h42" />
+            <!-- Upper gallery arched windows -->
+            <path d="M776 178v-18q7-10 14 0v18m18 0v-18q7-10 14 0v18" />
+
+            <!-- Right Blair dormitory wing & clustered Tudor chimneys -->
+            <path d="M866 200h62v120" />
+            <path d="M866 200l24-28h38v28" />
+            <path d="M902 184v-26h6v26M911 184v-22h6v22M900 158h19" />
+            <path d="M878 248v-24h16v24zm24 0v-24h16v24zm-24 52v-32h16v32zm24 0v-32h16v32z" />
+
+            <!-- EAST PYNE / MATHEY TUDOR GABLED HALL -->
+            <path d="M936 320V212l38-42 38 42v108" />
+            <path d="M1006 320V226l32-34 32 34v94" />
+            <!-- Clustered Tudor chimneys rising cleanly from roof slope -->
+            <path d="M991 190v-28h7v36M1000 200v-34h6v40M989 162h19" />
+            <path d="M1051 206v-22h7v30M1049 184h11" />
+            <!-- Gable archway & bay windows -->
+            <path d="M960 320v-30q14-18 28 0v30" />
+            <path d="M956 266v-28h36v28z" />
+            <path d="M1022 268v-26h32v26zm2 52v-32h14v32zm16 0v-32h14v32z" />
+
+            <!-- Far-right vintage Princeton lamppost & campus elms -->
+            <path d="M1086 320v-44m-4 44h8m-4-44l-5-10h10l-5 10zm-4-10l4-5 4 5" />
+            <path d="M1126 320v-66M1126 266l-11-12M1126 262l12-12" />
+            <path d="M1106 274c-15 0-21-13-15-24-5-12 6-24 19-22 7-13 26-14 34-3 13-3 24 8 20 21 9 8 4 25-11 26-5 6-17 7-26 4-8 4-15 2-21-2z" />
+            <path d="M1164 320v-44M1164 286l-7-8M1164 284l8-8" />
+            <path d="M1152 288c-10-1-14-10-9-18-3-9 6-16 15-13 6-8 19-5 20 6 8 5 5 19-6 22-4 4-14 5-20 3z" />
+
+            <!-- Ground horizon -->
+            <path d="M0 320h1200" />
+          </g>
+
+          <!-- Fine architectural etching: mullions, tracery, stone coursing, roof slate & foliage texture -->
+          <g class="skyline__detail">
+            <!-- Wrought-iron fence pickets -->
+            <path d="M141 278v42m6-42v42m6-42v42m6-42v42" />
+            <!-- Nassau Hall stringcourses, inner pediment, clock & Georgian sash windows -->
+            <path d="M164 236h260m-260 36h260m-260 34h110m40 0h110" />
+            <path d="M261 193l33-23 33 23z" />
+            <circle cx="294" cy="184" r="5" />
+            <path d="M294 179v10m-5-5h10" />
+            <!-- Cupola clock & lantern colonnade arches -->
+            <circle cx="294" cy="155" r="5" />
+            <path d="M294 155v-3.5m0 3.5l2.5 1.5" />
+            <path d="M284 144v-20q3-5 6 0v20m2 0v-20q3-5 6 0v20m2 0v-20q3-5 6 0v20" />
+            <!-- Entrance fanlight & tiny tiger silhouettes -->
+            <path d="M281 288h26m-13 0v-13m0 13l-9-9m9 9l9-9" />
+            <path d="M268 310c1-3 3-3 5-1m47 1c-1-3-3-3-5-1" />
+            <!-- Nassau Hall 3-story Georgian sash windows (left & right wings + center pavilion) -->
+            <path d="M174 206h10v20h-10zm5 0v20m-5-10h10M194 206h10v20h-10zm5 0v20m-5-10h10M214 206h10v20h-10zm5 0v20m-5-10h10M234 206h10v20h-10zm5 0v20m-5-10h10" />
+            <path d="M174 244h10v20h-10zm5 0v20m-5-10h10M194 244h10v20h-10zm5 0v20m-5-10h10M214 244h10v20h-10zm5 0v20m-5-10h10M234 244h10v20h-10zm5 0v20m-5-10h10" />
+            <path d="M174 280h10v20h-10zm5 0v20m-5-10h10M194 280h10v20h-10zm5 0v20m-5-10h10M214 280h10v20h-10zm5 0v20m-5-10h10M234 280h10v20h-10zm5 0v20m-5-10h10" />
+            <path d="M344 206h10v20h-10zm5 0v20m-5-10h10M364 206h10v20h-10zm5 0v20m-5-10h10M384 206h10v20h-10zm5 0v20m-5-10h10M404 206h10v20h-10zm5 0v20m-5-10h10" />
+            <path d="M344 244h10v20h-10zm5 0v20m-5-10h10M364 244h10v20h-10zm5 0v20m-5-10h10M384 244h10v20h-10zm5 0v20m-5-10h10M404 244h10v20h-10zm5 0v20m-5-10h10" />
+            <path d="M344 280h10v20h-10zm5 0v20m-5-10h10M364 280h10v20h-10zm5 0v20m-5-10h10M384 280h10v20h-10zm5 0v20m-5-10h10M404 280h10v20h-10zm5 0v20m-5-10h10" />
+            <!-- Center pavilion windows -->
+            <path d="M266 206h10v20h-10zm5 0v20m-5-10h10M286 226v-16q8-10 16 0v16zm8-21v21m-8-10h16M312 206h10v20h-10zm5 0v20m-5-10h10" />
+            <path d="M266 244h10v20h-10zm5 0v20m-5-10h10M289 244h10v20h-10zm5 0v20m-5-10h10M312 244h10v20h-10zm5 0v20m-5-10h10" />
+            <!-- Roof slate lines -->
+            <path d="M174 180h68m104 0h68" />
+
+            <!-- Chapel Rose Window radial tracery, Gothic sub-lancet arches & portal trumeau -->
+            <path d="M514 184v26m-13-13h26m-22-9l18 18m0-18l-18 18" />
+            <circle cx="514" cy="197" r="4" />
+            <path d="M484 220q7.5-9 15 0v32M499 220q7.5-9 15 0v32M514 220q7.5-9 15 0v32M529 220q7.5-9 15 0v32M484 236h60" />
+            <path d="M514 278v42" />
+            <!-- Chapel side lancets -->
+            <path d="M470 306v-28q4-7 8 0v28m72 0v-28q4-7 8 0v28" />
+
+            <!-- Cleveland / Holder Tower Gothic tracery, quatrefoil frieze, louvers & stone ticks -->
+            <circle cx="596" cy="72" r="2.8" />
+            <circle cx="607" cy="72" r="2.8" />
+            <circle cx="618" cy="72" r="2.8" />
+            <circle cx="629" cy="72" r="2.8" />
+            <circle cx="640" cy="72" r="2.8" />
+            <circle cx="651" cy="72" r="2.8" />
+            <path d="M584 79h80" />
+            <!-- Belfry mullions & louvers -->
+            <path d="M610 144v48m28-48v48m-40-34h24m4 0h24m-52 10h24m4 0h24m-52 10h24m4 0h24m-52 10h24m4 0h24" />
+            <path d="M607 92v32m17-32v32m17-32v32" />
+            <path d="M610 212v38m28-38v38m-32 68v-28m36 28v-28m-18 28v-48" />
+            <!-- Subtle ashlar stone ticks -->
+            <path d="M589 156h6m61 12h6m-73 48h7m58 14h8m-67 48h6m56 12h7" />
+
+            <!-- Blair Arch receding Blair Steps, oriel window mullions & turret slits -->
+            <path d="M770 312h62m-58-8h54m-50-8h46m-42-8h38m-34-8h30" />
+            <path d="M794 190v34m14-34v34m-26-17h38" />
+            <path d="M747 166v14m0 28v16m0 32v16m108-106v14m0 28v16m0 32v16" />
+            <path d="M760 156h82m-82 78h22m38 0h22" />
+            <path d="M886 224v24m-8-12h16m16-12v24m-8-12h16m-32 36v32m-8-16h16m16-16v32m-8-16h16" />
+
+            <!-- East Pyne / Mathey gable detailing & leaded mullions -->
+            <path d="M944 212l30-33 30 33m6-14l28-30 28 30" />
+            <path d="M968 238v28m12-28v28m-24-14h36m42-12v26m10-26v26m-22-13h32" />
+            <path d="M974 200a5 5 0 1 0 .01 0zm64 14a4 4 0 1 0 .01 0z" />
+            <path d="M942 292h10m42 0h10" />
+
+            <!-- Delicate foliage shading arcs & ground lawn texture -->
+            <path d="M46 232c6-4 14-3 18 2m-22 14c7-3 15-1 20 4m1048-18c6-4 14-3 18 2m-20 14c7-3 14-1 19 4" />
+            <path d="M90 326h140m90 0h190m80 0h240m90 0h170M210 332h90m270 0h140m210 0h110" />
           </g>
         </svg>
       </section>
