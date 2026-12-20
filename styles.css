@@ -37,7 +37,8 @@
   /* geometric star frame around the opening card */
   --edge-art: 0.8;         /* strength of the lines */
   --edge-fill: 0.45;       /* strength of the gold shapes */
-  --edge-width: 24px;      /* thickness of the card's frame; the stars scale with it */
+  --edge-width: 34px;      /* thickness of the card's frame; the stars scale with it */
+  --hero-light: 65%;       /* how much white is mixed into the opening section's background */
   --card-radius: 0px;      /* roundness of the card's corners */
   --card-tint: 30%;        /* how much white is mixed into the card behind the frame */
   --card-shadow: 1;        /* strength of the card's drop shadow */
@@ -132,6 +133,26 @@ html[data-pattern='checks']::before {
   background-size: var(--pattern-size) var(--pattern-size);
 }
 
+/* The opening section gets its own lighter, near-white lavender background,
+   running the full width of the window and fading into the page below.
+   The texture overlays (grain, blotches) still sit on top of it. */
+.hero {
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  z-index: -1;
+  background: color-mix(in srgb, var(--paper) var(--hero-light), var(--lavender));
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
+}
+
 /* The opening screen is a card framed by a geometric star border.
    Each piece of the frame is an SVG used as a mask: lines are painted in
    --edge-color and the shapes in --edge-accent. Strips use "round" so the
@@ -142,7 +163,7 @@ html[data-pattern='checks']::before {
   align-self: center;
   width: min(80vw, 1120px);
   padding: calc(var(--frame) + clamp(24px, calc(4.5 * var(--u)), 56px)) calc(var(--frame) + clamp(16px, 3.5vw, 56px));
-  background: color-mix(in srgb, var(--paper) var(--card-tint), transparent);
+  background: color-mix(in srgb, var(--paper) var(--card-tint), var(--lavender));
   border-radius: var(--card-radius);
   box-shadow:
     0 1px 2px rgb(40 25 80 / calc(0.05 * var(--card-shadow))),
@@ -232,7 +253,7 @@ html[data-pattern='checks']::before {
 
 @media (max-width: 640px) {
   .hero__card {
-    --frame: min(var(--edge-width), 16px);
+    --frame: min(var(--edge-width), 20px);
     width: 90vw;
     padding: calc(var(--frame) + 28px) calc(var(--frame) + 10px);
   }
