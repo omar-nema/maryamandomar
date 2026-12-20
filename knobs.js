@@ -75,11 +75,12 @@
       ],
     },
     {
-      title: 'Opening border',
+      title: 'Opening card',
       knobs: [
         { id: '--edge-art', label: 'Line strength', min: 0, max: 1, step: 0.01, value: 0.8 },
         { id: '--edge-fill', label: 'Gold strength', min: 0, max: 1, step: 0.01, value: 0.45 },
-        { id: '--edge-width', label: 'Band width', min: 0, max: 160, step: 2, value: 72, unit: 'px' },
+        { id: '--edge-width', label: 'Frame thickness', min: 16, max: 120, step: 2, value: 52, unit: 'px' },
+        { id: '--card-tint', label: 'Card whiteness', min: 0, max: 100, step: 1, value: 30, unit: '%' },
         { id: '--edge-color', label: 'Line colour', type: 'color', value: '#3f2f6e' },
         { id: '--edge-accent', label: 'Gold colour', type: 'color', value: '#c9a24a' },
       ],

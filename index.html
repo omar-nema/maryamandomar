@@ -29,28 +29,39 @@
     <!-- Words marked PLACEHOLDER still need real details. -->
     <main>
       <header class="hero" id="top">
-        <!-- Geometric star border on both sides of the opening screen only -->
-        <div class="edge-art edge-art--left" aria-hidden="true"></div>
-        <div class="edge-art edge-art--right" aria-hidden="true"></div>
-        <h1 class="hero__line hero__names">Maryam and Omar</h1>
+        <div class="hero__card">
+          <!-- Geometric star frame around the card (edge-h-*, edge-*, corner-* SVGs) -->
+          <div class="frame" aria-hidden="true">
+            <span class="frame__side frame__side--top"></span>
+            <span class="frame__side frame__side--bottom"></span>
+            <span class="frame__side frame__side--left"></span>
+            <span class="frame__side frame__side--right"></span>
+            <span class="frame__corner frame__corner--tl"></span>
+            <span class="frame__corner frame__corner--tr"></span>
+            <span class="frame__corner frame__corner--bl"></span>
+            <span class="frame__corner frame__corner--br"></span>
+          </div>
 
-        <!-- Photos live in /photos. Swap a src to change one. -->
-        <div class="hero__photos">
-          <figure class="polaroid hero__photo hero__photo--wide" style="--r: -4deg">
-            <img src="photos/knicks.jpg" alt="Omar and Maryam at a Knicks game" />
-            <figcaption>go knicks</figcaption>
-          </figure>
-          <figure class="polaroid hero__photo hero__photo--center" style="--r: 2deg">
-            <img src="photos/portrait.jpg" alt="Maryam and Omar at their katb kitab" />
-            <figcaption>katb kitab</figcaption>
-          </figure>
-          <figure class="polaroid hero__photo hero__photo--tall" style="--r: 5deg">
-            <img src="photos/lights.jpg" alt="Omar and Maryam at May and Matt's wedding" />
-            <figcaption>our friends may and matt's wedding</figcaption>
-          </figure>
+          <h1 class="hero__line hero__names">Maryam and Omar</h1>
+
+          <!-- Photos live in /photos. Swap a src to change one. -->
+          <div class="hero__photos">
+            <figure class="polaroid hero__photo hero__photo--wide" style="--r: -4deg">
+              <img src="photos/knicks.jpg" alt="Omar and Maryam at a Knicks game" />
+              <figcaption>go knicks</figcaption>
+            </figure>
+            <figure class="polaroid hero__photo hero__photo--center" style="--r: 2deg">
+              <img src="photos/portrait.jpg" alt="Maryam and Omar at their katb kitab" />
+              <figcaption>katb kitab</figcaption>
+            </figure>
+            <figure class="polaroid hero__photo hero__photo--tall" style="--r: 5deg">
+              <img src="photos/lights.jpg" alt="Omar and Maryam at May and Matt's wedding" />
+              <figcaption>our friends may and matt's wedding</figcaption>
+            </figure>
+          </div>
+
+          <p class="hero__line hero__tagline">are getting married!</p>
         </div>
-
-        <p class="hero__line hero__tagline">are getting married!</p>
       </header>
 
       <section class="details" id="details" aria-labelledby="details-heading">
@@ -156,7 +167,139 @@
       </section>
 
       <section class="section" id="faq">
-        <h2>FAQ</h2>
+        <h2 class="faq__heading">
+          <span>FAQ</span>
+          <svg class="faq__smiski" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <radialGradient id="faq-smiski-glow" cx="46%" cy="54%" r="48%">
+                <stop offset="0%" stop-color="#e8ff9e" stop-opacity="0.58" />
+                <stop offset="68%" stop-color="#d6f586" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#d6f586" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="faq-smiski-head" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#f3ffd2" />
+                <stop offset="52%" stop-color="#d6f29a" />
+                <stop offset="100%" stop-color="#b2d86a" />
+              </radialGradient>
+              <linearGradient id="faq-smiski-body" x1="20%" y1="10%" x2="80%" y2="95%">
+                <stop offset="0%" stop-color="#e9fbc0" />
+                <stop offset="55%" stop-color="#cef08e" />
+                <stop offset="100%" stop-color="#aed466" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft glow-in-the-dark aura & subtle contact shadow -->
+            <ellipse cx="29" cy="35" rx="24" ry="23" fill="url(#faq-smiski-glow)" />
+            <ellipse cx="29.5" cy="57.8" rx="13.5" ry="2.4" fill="#3a3550" opacity="0.13" />
+
+            <!-- Tucked resting left foot -->
+            <path
+              d="M21 53.2 C18.2 53.8, 17.8 57.2, 21.2 57.4 L27.2 57.2 C29.2 57.0, 29.2 54.2, 27.0 53.6 Z"
+              fill="url(#faq-smiski-body)"
+              stroke="#4c6b2d"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+
+            <!-- Seated pear-shaped Smiski torso -->
+            <path
+              d="M22.2 30.0
+                 C18.0 34.0, 16.5 41.5, 18.2 49.4
+                 C19.2 54.0, 22.8 56.6, 28.6 56.6
+                 C33.8 56.6, 36.8 54.2, 37.5 50.2
+                 C38.2 44.2, 36.4 35.4, 32.6 30.0 Z"
+              fill="url(#faq-smiski-body)"
+              stroke="#4c6b2d"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+
+            <!-- Left arm resting calmly across tummy -->
+            <path
+              d="M20.2 35.6
+                 C17.4 39.6, 17.8 45.0, 22.8 46.8
+                 C25.2 47.6, 27.2 45.6, 25.8 43.5
+                 C24.2 42.2, 22.8 40.6, 22.6 38.2"
+              fill="url(#faq-smiski-body)"
+              stroke="#4c6b2d"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Bent right knee propped up (classic Thinker pose) -->
+            <path
+              d="M31.6 46.8
+                 C34.4 42.4, 39.4 41.8, 41.2 45.8
+                 C42.6 49.0, 42.0 54.2, 39.8 56.2
+                 C38.2 57.6, 35.2 57.0, 34.8 54.8
+                 C34.5 53.0, 35.4 51.0, 34.4 49.6"
+              fill="url(#faq-smiski-body)"
+              stroke="#4c6b2d"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Soft chin shadow on chest -->
+            <ellipse cx="28.2" cy="32.4" rx="5.8" ry="1.8" fill="#92ba4c" opacity="0.32" />
+
+            <!-- Oversized smooth matte-vinyl Smiski head with thinking face -->
+            <g transform="rotate(6 28.5 20.5)">
+              <path
+                d="M28.5 8.2
+                   C36.2 8.2, 41.6 13.6, 41.4 20.8
+                   C41.2 27.4, 36.2 31.8, 28.5 31.8
+                   C20.8 31.8, 15.8 27.4, 15.6 20.8
+                   C15.4 13.6, 20.8 8.2, 28.5 8.2 Z"
+                fill="url(#faq-smiski-head)"
+                stroke="#4c6b2d"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <!-- Subtle matte vinyl highlight -->
+              <ellipse cx="25.2" cy="13.4" rx="5.4" ry="2.2" fill="#f8ffea" opacity="0.72" transform="rotate(-12 25.2 13.4)" />
+              <!-- Curious thinking eyebrows (one furrowed, one raised) -->
+              <path d="M22.2 17.6 Q24.8 17.2 27.0 18.2" fill="none" stroke="#395220" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M30.8 16.8 Q33.4 15.0 35.8 16.6" fill="none" stroke="#395220" stroke-width="1.4" stroke-linecap="round" />
+              <!-- Glancing dot eyes -->
+              <circle cx="25.2" cy="21.0" r="1.75" fill="#1c2914" />
+              <circle cx="33.4" cy="20.6" r="1.75" fill="#1c2914" />
+              <!-- Subtle pondering mouth -->
+              <path d="M27.8 25.8 Q29.8 25.3 31.5 26.0" fill="none" stroke="#395220" stroke-width="1.35" stroke-linecap="round" />
+            </g>
+
+            <!-- Thinking arm propped on knee with stubby hand resting under chin -->
+            <path
+              d="M35.2 43.2
+                 C37.4 41.6, 38.6 38.8, 37.8 35.6
+                 C37.2 33.2, 36.2 30.6, 34.0 29.6
+                 C32.0 28.8, 29.8 30.6, 31.0 32.6
+                 C32.0 34.0, 32.8 35.4, 32.5 37.6
+                 C32.2 39.4, 31.0 40.6, 30.0 41.6"
+              fill="url(#faq-smiski-body)"
+              stroke="#4c6b2d"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Delicate floating thought dots & question mark -->
+            <g fill="#4c6b2d" opacity="0.72">
+              <circle cx="45.8" cy="18.2" r="1.45" />
+              <circle cx="49.2" cy="14.4" r="2.0" />
+            </g>
+            <path
+              d="M52.2 9.4 C52.2 6.8, 57.6 6.8, 57.6 9.6 C57.6 11.4, 54.9 11.8, 54.9 13.8"
+              fill="none"
+              stroke="#4c6b2d"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              opacity="0.78"
+            />
+            <circle cx="54.9" cy="16.8" r="1.1" fill="#4c6b2d" opacity="0.78" />
+          </svg>
+        </h2>
         <dl class="faq">
           <div class="faq__item">
             <dt>What is the dress code?</dt>
@@ -188,7 +331,149 @@
       </section>
 
       <section class="section things" id="things-to-do">
-        <h2>Things to do in the area</h2>
+        <h2 class="things__heading">
+          <span>Things to do in the area</span>
+          <svg class="things__smiski" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <radialGradient id="todo-smiski-glow" cx="46%" cy="54%" r="48%">
+                <stop offset="0%" stop-color="#e8ff9e" stop-opacity="0.58" />
+                <stop offset="68%" stop-color="#d6f586" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#d6f586" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="todo-smiski-head" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#f3ffd2" />
+                <stop offset="52%" stop-color="#d6f29a" />
+                <stop offset="100%" stop-color="#b2d86a" />
+              </radialGradient>
+              <linearGradient id="todo-smiski-body" x1="20%" y1="10%" x2="80%" y2="95%">
+                <stop offset="0%" stop-color="#e9fbc0" />
+                <stop offset="55%" stop-color="#cef08e" />
+                <stop offset="100%" stop-color="#aed466" />
+              </linearGradient>
+              <linearGradient id="todo-mug-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="62%" stop-color="#faf6f0" />
+                <stop offset="100%" stop-color="#e7ddd2" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft phosphorescent aura & subtle contact shadow -->
+            <ellipse cx="30" cy="36" rx="24" ry="23" fill="url(#todo-smiski-glow)" />
+            <ellipse cx="30.5" cy="57.8" rx="14.5" ry="2.4" fill="#3a3550" opacity="0.13" />
+
+            <!-- Resting left foot tucked underneath -->
+            <path
+              d="M20.2 52.8 C17.4 53.6, 17.0 57.0, 20.6 57.2 L26.8 57.0 C28.8 56.8, 28.8 54.0, 26.6 53.4 Z"
+              fill="url(#todo-smiski-body)"
+              stroke="#4c6b2d"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+
+            <!-- Seated pear-shaped Smiski torso -->
+            <path
+              d="M21.4 30.2
+                 C17.4 34.4, 16.4 41.8, 18.2 49.4
+                 C19.2 54.0, 23.0 56.6, 28.8 56.6
+                 C34.2 56.6, 37.8 54.0, 38.4 49.6
+                 C39.0 43.8, 37.0 35.4, 32.8 30.2 Z"
+              fill="url(#todo-smiski-body)"
+              stroke="#4c6b2d"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+
+            <!-- Cozy extended seated right leg -->
+            <path
+              d="M32.0 49.2
+                 C35.8 48.2, 41.8 49.2, 43.6 52.2
+                 C44.8 54.4, 43.0 57.2, 39.4 57.0
+                 L32.4 56.6
+                 C30.4 56.4, 30.0 53.6, 31.6 52.2"
+              fill="url(#todo-smiski-body)"
+              stroke="#4c6b2d"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Back right arm lifting behind the mug -->
+            <path
+              d="M35.2 34.2 C38.6 35.0, 41.6 35.0, 44.2 33.4 C46.0 32.2, 45.2 29.6, 43.0 30.2 C40.4 31.0, 38.0 31.4, 35.0 31.2"
+              fill="url(#todo-smiski-body)"
+              stroke="#4c6b2d"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Soft chin shadow on chest -->
+            <ellipse cx="27.8" cy="32.4" rx="5.6" ry="1.7" fill="#92ba4c" opacity="0.32" />
+
+            <!-- Oversized smooth matte-vinyl Smiski head (tilted slightly back while sipping) -->
+            <g transform="rotate(-7 27.2 20.4)">
+              <path
+                d="M27.2 8.2
+                   C34.9 8.2, 40.3 13.6, 40.1 20.8
+                   C39.9 27.4, 34.9 31.8, 27.2 31.8
+                   C19.5 31.8, 14.5 27.4, 14.3 20.8
+                   C14.1 13.6, 19.5 8.2, 27.2 8.2 Z"
+                fill="url(#todo-smiski-head)"
+                stroke="#4c6b2d"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <!-- Subtle matte vinyl highlight -->
+              <ellipse cx="24.0" cy="13.4" rx="5.4" ry="2.2" fill="#f8ffea" opacity="0.72" transform="rotate(-12 24.0 13.4)" />
+              <!-- Iconic deadpan Smiski dot eyes peeking intently over the coffee mug -->
+              <circle cx="25.8" cy="20.8" r="1.75" fill="#1c2914" />
+              <circle cx="33.6" cy="20.2" r="1.75" fill="#1c2914" />
+            </g>
+
+            <!-- Ceramic coffee mug tilted up to sip -->
+            <g transform="rotate(-22 40 31)">
+              <!-- Mug handle -->
+              <path
+                d="M46.2 27.2 C51.4 27.2, 51.4 35.0, 46.2 35.0"
+                fill="none"
+                stroke="#5a463d"
+                stroke-width="2.1"
+                stroke-linecap="round"
+              />
+              <!-- Mug body -->
+              <path
+                d="M33.4 24.4 L46.6 24.4 L45.8 35.6 C45.6 38.0, 43.4 39.4, 40.0 39.4 C36.6 39.4, 34.4 38.0, 34.2 35.6 Z"
+                fill="url(#todo-mug-grad)"
+                stroke="#5a463d"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
+              <!-- Warm coffee inside the rim -->
+              <ellipse cx="40.0" cy="24.4" rx="6.6" ry="2.0" fill="#7c5438" stroke="#5a463d" stroke-width="1.4" />
+            </g>
+
+            <!-- Front left arm wrapping snugly around the warm mug -->
+            <path
+              d="M20.6 35.8
+                 C21.8 39.8, 26.2 41.2, 31.8 39.8
+                 C34.8 39.0, 37.8 37.4, 39.2 35.2
+                 C40.4 33.4, 38.6 31.4, 36.6 32.6
+                 C34.6 33.8, 32.4 35.2, 29.4 35.6
+                 C26.4 36.0, 24.2 35.2, 23.0 33.8"
+              fill="url(#todo-smiski-body)"
+              stroke="#4c6b2d"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Delicate rising coffee steam wisps -->
+            <g fill="none" stroke="#5a463d" stroke-width="1.45" stroke-linecap="round" opacity="0.62">
+              <path d="M44.2 19.6 C42.6 16.8, 45.8 15.0, 44.4 11.8" />
+              <path d="M49.4 18.4 C48.0 15.6, 51.0 13.8, 49.6 10.6" />
+            </g>
+          </svg>
+        </h2>
         <p class="section__intro">
           The wedding will be in lovely Princeton, New Jersey. Here are some of our favorite spots in the area.
         </p>

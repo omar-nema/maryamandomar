@@ -34,10 +34,11 @@
   --pattern-size: 22px;
   --pattern-color: #111111;
 
-  /* geometric star border on the opening screen (edge-lines.svg + edge-fills.svg) */
+  /* geometric star frame around the opening card */
   --edge-art: 0.8;         /* strength of the lines */
   --edge-fill: 0.45;       /* strength of the gold shapes */
-  --edge-width: 72px;      /* width of each band; the stars scale with it */
+  --edge-width: 52px;      /* thickness of the card's frame; the stars scale with it */
+  --card-tint: 30%;        /* how much white is mixed into the card behind the frame */
   --edge-color: #3f2f6e;
   --edge-accent: #c9a24a;
 
@@ -129,48 +130,104 @@ html[data-pattern='checks']::before {
   background-size: var(--pattern-size) var(--pattern-size);
 }
 
-/* Geometric star border on both sides of the opening screen. It sits inside
-   the hero, so it scrolls away with it. The two SVGs are masks: lines are
-   painted in --edge-color and the shapes in --edge-accent. */
-.hero {
+/* The opening screen is a card framed by a geometric star border.
+   Each piece of the frame is an SVG used as a mask: lines are painted in
+   --edge-color and the shapes in --edge-accent. Strips use "round" so the
+   stars always fit a whole number of times between the corners. */
+.hero__card {
+  --frame: var(--edge-width);
   position: relative;
+  align-self: center;
+  width: min(80vw, 1120px);
+  padding: calc(var(--frame) + clamp(24px, calc(4.5 * var(--u)), 56px)) calc(var(--frame) + clamp(16px, 3.5vw, 56px));
+  background: color-mix(in srgb, var(--paper) var(--card-tint), transparent);
 }
 
-.edge-art {
+.frame,
+.frame > span {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: min(var(--edge-width), calc(var(--page-pad) - 6px));
   pointer-events: none;
 }
 
-.edge-art--left {
-  left: calc(50% - 50vw);
+.frame {
+  inset: 0;
 }
 
-.edge-art--right {
-  right: calc(50% - 50vw);
+.frame__side--top,
+.frame__side--bottom {
+  left: var(--frame);
+  right: var(--frame);
+  height: var(--frame);
+  --lines: url('edge-h-lines.svg');
+  --fills: url('edge-h-fills.svg');
+  --mask-size: auto 100%;
+  --mask-repeat: round no-repeat;
 }
 
-.edge-art::before,
-.edge-art::after {
+.frame__side--top { top: 0; }
+.frame__side--bottom { bottom: 0; }
+
+.frame__side--left,
+.frame__side--right {
+  top: var(--frame);
+  bottom: var(--frame);
+  width: var(--frame);
+  --lines: url('edge-lines.svg');
+  --fills: url('edge-fills.svg');
+  --mask-size: 100% auto;
+  --mask-repeat: no-repeat round;
+}
+
+.frame__side--left { left: 0; }
+.frame__side--right { right: 0; }
+
+.frame__corner {
+  width: var(--frame);
+  height: var(--frame);
+  --lines: url('corner-lines.svg');
+  --fills: url('corner-fills.svg');
+  --mask-size: 100% 100%;
+  --mask-repeat: no-repeat;
+}
+
+.frame__corner--tl { top: 0; left: 0; }
+.frame__corner--tr { top: 0; right: 0; }
+.frame__corner--bl { bottom: 0; left: 0; }
+.frame__corner--br { bottom: 0; right: 0; }
+
+.frame > span::before,
+.frame > span::after {
   content: '';
   position: absolute;
   inset: 0;
-  -webkit-mask: var(--edge-mask) center top / 100% auto repeat-y;
-  mask: var(--edge-mask) center top / 100% auto repeat-y;
+  -webkit-mask-size: var(--mask-size);
+  mask-size: var(--mask-size);
+  -webkit-mask-repeat: var(--mask-repeat);
+  mask-repeat: var(--mask-repeat);
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
 }
 
-.edge-art::before {
-  --edge-mask: url('edge-fills.svg');
+.frame > span::before {
+  -webkit-mask-image: var(--fills);
+  mask-image: var(--fills);
   background: var(--edge-accent);
   opacity: var(--edge-fill);
 }
 
-.edge-art::after {
-  --edge-mask: url('edge-lines.svg');
+.frame > span::after {
+  -webkit-mask-image: var(--lines);
+  mask-image: var(--lines);
   background: var(--edge-color);
   opacity: var(--edge-art);
+}
+
+@media (max-width: 640px) {
+  .hero__card {
+    --frame: min(var(--edge-width), 24px);
+    width: 90vw;
+    padding: calc(var(--frame) + 28px) calc(var(--frame) + 10px);
+  }
 }
 
 /* Overlays on top of everything */
@@ -389,18 +446,21 @@ h2 {
 /* ---------- Hero ---------- */
 
 .hero {
+  /* sizing unit for the opening screen: the smaller of width and height,
+     so the card fits on wide-but-short laptop screens */
+  --u: min(1vw, 1.1vh);
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-height: 100svh;
-  padding: clamp(40px, 6vw, 120px) 0 clamp(80px, 10vw, 160px);
+  padding: clamp(24px, calc(3 * var(--u)), 56px) 0;
 }
 
 /* Both headline lines share one size and weight */
 .hero__line {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(24px, 5.2vw, 78px);
+  font-size: clamp(24px, calc(5.2 * var(--u)), 78px);
   font-weight: var(--display-weight);
   line-height: 1.05;
   letter-spacing: 0;
@@ -416,12 +476,12 @@ h2 {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  margin: clamp(40px, 5vw, 60px) 0;
+  margin: clamp(40px, calc(5 * var(--u)), 60px) 0;
 }
 
 .hero__photo--wide {
-  width: clamp(110px, 21vw, 310px);
-  margin-top: clamp(24px, 4vw, 56px);
+  width: clamp(110px, calc(21 * var(--u)), 310px);
+  margin-top: clamp(24px, calc(4 * var(--u)), 56px);
   margin-right: -14px;
 }
 
@@ -432,7 +492,7 @@ h2 {
 .hero__photo--center {
   position: relative;
   z-index: 1;
-  width: clamp(105px, 19vw, 280px);
+  width: clamp(105px, calc(19 * var(--u)), 280px);
 }
 
 .polaroid.hero__photo--center img {
@@ -440,8 +500,8 @@ h2 {
 }
 
 .hero__photo--tall {
-  width: clamp(88px, 15vw, 220px);
-  margin-top: clamp(32px, 5vw, 72px);
+  width: clamp(88px, calc(15 * var(--u)), 220px);
+  margin-top: clamp(32px, calc(5 * var(--u)), 72px);
   margin-left: -14px;
 }
 
@@ -805,6 +865,41 @@ h2 {
   padding-top: clamp(96px, 11vw, 180px);
 }
 
+.faq__heading,
+.things__heading {
+  display: inline-flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1vw, 14px);
+}
+
+.faq__smiski,
+.things__smiski {
+  width: clamp(44px, 4.6vw, 60px);
+  height: clamp(44px, 4.6vw, 60px);
+  flex-shrink: 0;
+  margin-bottom: -0.14em;
+  overflow: visible;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.faq__smiski:hover,
+.things__smiski:hover {
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__smiski,
+  .things__smiski {
+    transition: none;
+  }
+
+  .faq__smiski:hover,
+  .things__smiski:hover {
+    transform: none;
+  }
+}
+
 .faq {
   margin: 0;
 }
@@ -1059,7 +1154,7 @@ h2 {
   html::before,
   html::after,
   .texture-fibers,
-  .edge-art,
+  .frame,
   .knobs {
     display: none !important;
   }
