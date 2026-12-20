@@ -1158,9 +1158,39 @@ h2 {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {
+  /* On phones the card fills the screen, with an even margin around it,
+     and the details only appear once you scroll */
   .hero {
-    min-height: auto;
+    min-height: 100svh;
+    padding: 20px 0;
   }
+
+  /* fills the screen, up to a point: on very tall screens it stops
+     growing and sits centred, so it never turns into a long empty box */
+  .hero__card {
+    min-height: min(calc(100svh - 40px), 680px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+
+  .hero__card .hero__photos {
+    margin: 0;
+  }
+
+  .hero__card .hero__line {
+    font-size: 27px;
+  }
+
+  @media (max-width: 350px) {
+    .hero__card .hero__line {
+      font-size: 23px;
+    }
+  }
+
+  .hero__card .hero__photo--wide { width: 118px; }
+  .hero__card .hero__photo--center { width: 112px; }
+  .hero__card .hero__photo--tall { width: 94px; }
 
   .rsvp__form {
     grid-template-columns: 1fr;
