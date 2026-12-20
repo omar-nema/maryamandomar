@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <!-- Smiski pointing cursor. Hotspot: (4, 9) at the outstretched hand tip. -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#e8ff9e" stop-opacity="0.58"/>
+      <stop offset="68%" stop-color="#d6f586" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d6f586" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="headGrad" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f3ffd2"/>
+      <stop offset="52%" stop-color="#d6f29a"/>
+      <stop offset="100%" stop-color="#b2d86a"/>
+    </radialGradient>
+    <linearGradient id="bodyGrad" x1="20%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#e9fbc0"/>
+      <stop offset="55%" stop-color="#cef08e"/>
+      <stop offset="100%" stop-color="#aed466"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle phosphorescent Smiski glow -->
+  <ellipse cx="20.5" cy="20.5" rx="16.5" ry="17.5" fill="url(#glow)"/>
+
+  <!-- Seamless molded-vinyl body, stubby arms, and standing legs -->
+  <path
+    d="M16.0 16.5
+       C13.0 14.5, 9.2 11.4, 6.4 8.6
+       C5.1 7.4, 3.2 8.7, 4.4 10.3
+       C6.8 13.0, 10.6 16.0, 14.2 18.8
+       C13.8 21.8, 13.8 24.5, 14.5 27.0
+       C14.8 29.8, 14.6 32.8, 15.0 35.1
+       C15.3 36.8, 18.0 37.0, 18.8 35.4
+       C19.5 33.8, 19.8 31.3, 20.5 29.6
+       C20.9 29.2, 21.6 29.2, 22.0 29.6
+       C22.8 31.3, 23.4 33.8, 24.3 35.3
+       C25.2 36.8, 27.8 36.3, 27.8 34.5
+       C27.7 32.2, 27.1 29.4, 26.8 26.6
+       C26.7 24.4, 26.5 22.6, 26.0 21.2
+       C27.4 22.4, 28.6 24.0, 29.8 24.8
+       C31.2 25.7, 32.6 24.2, 31.6 22.8
+       C30.4 20.8, 28.2 18.8, 25.0 17.5
+       C24.4 17.2, 23.8 16.9, 23.5 16.5 Z"
+    fill="url(#bodyGrad)"
+    stroke="#4c6b2d"
+    stroke-width="1.25"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Soft chin shadow beneath head -->
+  <ellipse cx="20.0" cy="18.1" rx="4.2" ry="1.3" fill="#92ba4c" opacity="0.32"/>
+
+  <!-- Oversized matte-vinyl Smiski head (tilted curiously toward pointer) -->
+  <g transform="rotate(-10 20.2 10.6)">
+    <path
+      d="M20.2 3.4
+         C24.8 3.4, 28.0 6.6, 27.9 10.9
+         C27.8 14.8, 24.8 17.4, 20.2 17.4
+         C15.6 17.4, 12.6 14.8, 12.5 10.9
+         C12.4 6.6, 15.6 3.4, 20.2 3.4 Z"
+      fill="url(#headGrad)"
+      stroke="#4c6b2d"
+      stroke-width="1.25"
+      stroke-linejoin="round"
+    />
+    <!-- Subtle matte vinyl highlight on crown -->
+    <ellipse cx="18.3" cy="6.6" rx="3.4" ry="1.45" fill="#f8ffea" opacity="0.7" transform="rotate(-12 18.3 6.6)"/>
+    <!-- Iconic widely-spaced deadpan Smiski dot eyes -->
+    <circle cx="15.5" cy="11.8" r="1.15" fill="#1c2914"/>
+    <circle cx="20.6" cy="11.9" r="1.15" fill="#1c2914"/>
+  </g>
+</svg>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-cursor="smiski">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Maryam and Omar are getting married — July 10, 2027 in Princeton, NJ." />
+    <title>Maryam &amp; Omar</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="site-nav" id="site-nav" aria-label="Sections">
+      <div class="site-nav__inner">
+        <a class="site-nav__home" href="#top">Maryam &amp; Omar</a>
+        <ul class="site-nav__links">
+          <li><a href="#details">Details</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#things-to-do">Attractions</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Words marked PLACEHOLDER still need real details. -->
+    <main>
+      <header class="hero" id="top">
+        <!-- Geometric star border on both sides of the opening screen only -->
+        <div class="edge-art edge-art--left" aria-hidden="true"></div>
+        <div class="edge-art edge-art--right" aria-hidden="true"></div>
+        <h1 class="hero__line hero__names">Maryam and Omar</h1>
+
+        <!-- Photos live in /photos. Swap a src to change one. -->
+        <div class="hero__photos">
+          <figure class="polaroid hero__photo hero__photo--wide" style="--r: -4deg">
+            <img src="photos/knicks.jpg" alt="Omar and Maryam at a Knicks game" />
+            <figcaption>go knicks</figcaption>
+          </figure>
+          <figure class="polaroid hero__photo hero__photo--center" style="--r: 2deg">
+            <img src="photos/portrait.jpg" alt="Maryam and Omar at their katb kitab" />
+            <figcaption>katb kitab</figcaption>
+          </figure>
+          <figure class="polaroid hero__photo hero__photo--tall" style="--r: 5deg">
+            <img src="photos/lights.jpg" alt="Omar and Maryam at May and Matt's wedding" />
+            <figcaption>our friends may and matt's wedding</figcaption>
+          </figure>
+        </div>
+
+        <p class="hero__line hero__tagline">are getting married!</p>
+      </header>
+
+      <section class="details" id="details" aria-labelledby="details-heading">
+        <div class="details__head">
+          <h2 id="details-heading" class="details__heading">Join us on July 10, 2027</h2>
+          <div class="details__actions no-print">
+            <button type="button" class="icon-button" id="print" aria-label="Print" title="Print">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 9V3.5h10V9M7 17H5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 5 9h14a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 19 17h-2" />
+                <rect x="7" y="14" width="10" height="6.5" rx="0.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="details__info">
+          <!-- The whole Location block is one link; hovering it reveals "Open in Maps" -->
+          <a
+            class="details__item location-card"
+            href="https://www.google.com/maps/search/?api=1&query=The+Westin+Princeton+at+Forrestal+Village"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="details__label">Location</span>
+            <span class="location-card__name"
+              >The Westin Princeton at Forrestal Village<span class="maps-chip" aria-hidden="true"
+                ><svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" /></svg
+                ><span class="maps-chip__text">Open in Maps</span></span
+              ></span
+            >
+            <span class="location-card__address">Princeton, NJ 08540</span>
+            <span class="visually-hidden">(opens in Maps in a new tab)</span>
+          </a>
+
+          <div class="details__item">
+            <span class="details__label">Time</span>
+            <span class="time-row">
+              5pm – 11pm
+              <!-- Opens Google Calendar's "add event" page in a new tab.
+                   Edit the dates= part if the date or time changes.
+                   (wedding.ics is still there for Apple/Outlook if you want it back.) -->
+              <a
+                class="icon-button icon-button--small no-print"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Maryam+%26+Omar%27s+Wedding&amp;dates=20270710T170000%2F20270710T230000&amp;ctz=America%2FNew_York&amp;location=The+Westin+Princeton+at+Forrestal+Village%2C+201+Village+Blvd%2C+Princeton%2C+NJ+08540"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Add to Google Calendar (opens in a new tab)"
+                title="Add to calendar"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+                  <path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5" />
+                </svg>
+              </a>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="rsvp no-print" id="rsvp">
+        <button type="button" class="rsvp__button" id="rsvp-toggle" aria-expanded="false" aria-controls="rsvp-form">
+          RSVP
+        </button>
+
+        <!-- Replies are only saved in the guest's own browser for now.
+             Point this form at a real service (Formspree, Google Forms…) before sharing. -->
+        <form class="rsvp__form" id="rsvp-form" hidden>
+          <label>
+            Your name
+            <input name="name" required autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" required autocomplete="email" />
+          </label>
+
+          <fieldset>
+            <legend>Will you be there?</legend>
+            <label class="choice"><input type="radio" name="attending" value="yes" checked /> Joyfully yes</label>
+            <label class="choice"><input type="radio" name="attending" value="no" /> Sadly no</label>
+          </fieldset>
+
+          <label>
+            How many in your party?
+            <input name="guests" type="number" min="1" max="10" value="1" />
+          </label>
+          <label>
+            Dietary needs
+            <input name="dietary" placeholder="Optional" />
+          </label>
+          <label class="full">
+            A note for us
+            <textarea name="note" rows="3" placeholder="Optional"></textarea>
+          </label>
+
+          <button type="submit" class="rsvp__submit">Send reply</button>
+        </form>
+
+        <div class="rsvp__thanks" id="rsvp-thanks" hidden>
+          <p class="rsvp__thanks-title" id="rsvp-thanks-title"></p>
+          <button type="button" class="link-button" id="rsvp-change">Change my reply</button>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>FAQ</h2>
+        <dl class="faq">
+          <div class="faq__item">
+            <dt>What is the dress code?</dt>
+            <dd>Formal. Think suits and long dresses — and comfortable shoes for the dance floor. (PLACEHOLDER)</dd>
+          </div>
+          <div class="faq__item">
+            <dt>What is the nearest airport?</dt>
+            <dd>
+              Newark Liberty (EWR) is about 45 minutes away. Philadelphia (PHL) is about an hour, and Trenton-Mercer
+              (TTN) is the closest at around 25 minutes, with fewer flights.
+            </dd>
+          </div>
+          <div class="faq__item">
+            <dt>Where should I stay?</dt>
+            <dd>
+              We have a room block at The Westin Princeton, the same hotel as the wedding. Booking details coming soon.
+              (PLACEHOLDER)
+            </dd>
+          </div>
+          <div class="faq__item">
+            <dt>Can I bring a plus-one?</dt>
+            <dd>If your invitation includes a guest, their name will be on it. Let us know in your RSVP. (PLACEHOLDER)</dd>
+          </div>
+          <div class="faq__item">
+            <dt>Can I bring my children?</dt>
+            <dd>Yes, kids are welcome!</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section things" id="things-to-do">
+        <h2>Things to do in the area</h2>
+        <p class="section__intro">
+          The wedding will be in lovely Princeton, New Jersey. Here are some of our favorite spots in the area.
+        </p>
+
+        <div class="todo-groups">
+          <div class="todo-group">
+            <h3 class="todo-group__title">
+              <span class="todo-group__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" />
+                  <path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16" />
+                  <path d="M8.5 3.5c-.8 1 .8 2 0 3M11.5 3.5c-.8 1 .8 2 0 3M14.5 3.5c-.8 1 .8 2 0 3" />
+                  <path d="M4 21h14" />
+                </svg>
+              </span>
+              Food
+            </h3>
+            <ul class="todo">
+              <li><span class="todo__name">Manzil</span> <span class="todo__note">Amazing coffee and matcha</span></li>
+              <li><span class="todo__name">Costco</span> <span class="todo__note">Need we say more</span></li>
+            </ul>
+          </div>
+
+          <div class="todo-group">
+            <h3 class="todo-group__title">
+              <span class="todo-group__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 9.5 12 4l9 5.5z" />
+                  <path d="M4.5 9.5h15M6.5 11v7M10 11v7M14 11v7M17.5 11v7M3.5 18.5h17M2.5 21h19" />
+                </svg>
+              </span>
+              Attractions
+            </h3>
+            <ul class="todo">
+              <li><span class="todo__name">Princeton University campus</span> <span class="todo__note">A beautiful walk</span></li>
+              <li><span class="todo__name">Lake Carnegie</span> <span class="todo__note">Rent a kayak</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Collegiate Gothic skyline in the spirit of Princeton's campus (original line drawing) -->
+        <svg class="skyline" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <g>
+            <!-- trees, left -->
+            <path d="M30 310v-40M70 310v-30" />
+            <path d="M30 272c-18 0-24-16-16-28-6-14 8-28 22-22 10-12 30-4 28 12 14 8 6 30-10 30-4 8-18 10-24 8z" />
+            <path d="M70 282c-14 0-18-12-12-21-4-10 6-20 16-16 8-9 22-3 20 9 10 6 4 22-8 22-3 6-13 7-16 6z" />
+
+            <!-- hall with a cupola -->
+            <path d="M100 310V200h320v110" />
+            <path d="M94 200l36-26h260l36 26z" />
+            <path d="M245 174v-22h30v22M250 152v-24h20v24M247 128q13-24 26 0M260 104V86" />
+            <path d="M252 310v-22q8-12 16 0v22" />
+            <g><rect x="118" y="216" width="12" height="20"/><rect x="118" y="258" width="12" height="20"/><rect x="144" y="216" width="12" height="20"/><rect x="144" y="258" width="12" height="20"/><rect x="170" y="216" width="12" height="20"/><rect x="170" y="258" width="12" height="20"/><rect x="196" y="216" width="12" height="20"/><rect x="196" y="258" width="12" height="20"/><rect x="222" y="216" width="12" height="20"/><rect x="222" y="258" width="12" height="20"/><rect x="282" y="216" width="12" height="20"/><rect x="282" y="258" width="12" height="20"/><rect x="308" y="216" width="12" height="20"/><rect x="308" y="258" width="12" height="20"/><rect x="334" y="216" width="12" height="20"/><rect x="334" y="258" width="12" height="20"/><rect x="360" y="216" width="12" height="20"/><rect x="360" y="258" width="12" height="20"/><rect x="386" y="216" width="12" height="20"/><rect x="386" y="258" width="12" height="20"/></g>
+
+            <!-- low hall leading to the tower -->
+            <path d="M440 310V222h80M440 222l40-42 40 42" />
+            <path d="M462 300v-34q8-14 16 0v34M486 300v-34q8-14 16 0v34" />
+
+            <!-- tall Gothic tower -->
+            <path d="M520 310V72h80v238" />
+            <path d="M516 72v-12h10v8h10v-8h10v8h10v-8h10v8h10v-8h10v8h10v-8h10v12" />
+            <path d="M516 60V40l5-12 5 12v20M594 60V40l5-12 5 12v20" />
+            <path d="M545 200v-56q15-26 30 0v56M560 118v82M545 170h30" />
+            <path d="M548 102v-14q12-18 24 0v14" />
+            <path d="M546 300v-50q14-24 28 0v50" />
+
+            <!-- crenellated wing -->
+            <path d="M600 310V214h100v96" />
+            <path d="M600 214v-10h10v6h10v-6h10v6h10v-6h10v6h10v-6h10v6h10v-6h10v6h10v10" />
+            <path d="M616 290v-44q9-16 18 0v44M650 290v-44q9-16 18 0v44" />
+
+            <!-- archway building -->
+            <path d="M760 310V176h200v134" />
+            <path d="M830 310v-46q30-46 60 0v46" />
+            <path d="M820 176v-52h80v52" />
+            <path d="M816 124v-10h10v6h10v-6h12v6h12v-6h12v6h12v-6h10v6h10v10" />
+            <path d="M816 114V96l4-10 4 10v18M896 114V96l4-10 4 10v18" />
+            <path d="M848 168v-26q12-18 24 0v26" />
+            <path d="M778 290v-48q10-18 20 0v48M922 290v-48q10-18 20 0v48M778 222v-26q10-16 20 0v26M922 222v-26q10-16 20 0v26" />
+
+            <!-- gabled houses -->
+            <path d="M980 310V230l35-40 35 40v80M1050 310V244l30-32 30 32v66" />
+            <path d="M1030 214v-30h10v42M1092 218v-20h9v30" />
+            <path d="M1000 300v-30h14v30M1022 258h14v18h-14zM1070 300v-26h14v26M1092 262h12v16h-12z" />
+
+            <!-- trees, right -->
+            <path d="M1150 310v-36M1182 310v-26" />
+            <path d="M1150 276c-16 0-22-14-14-25-5-12 7-25 20-20 9-11 27-4 25 11 12 7 5 27-9 27-4 7-16 9-22 7z" />
+            <path d="M1182 286c-12 0-16-11-10-19-4-9 5-18 14-15 7-8 20-3 18 8 9 5 4 20-7 20-3 5-12 7-15 6z" />
+
+            <!-- ground -->
+            <path d="M0 310h1200" />
+          </g>
+        </svg>
+      </section>
+
+      <section class="section no-print" id="game">
+        <h2>Quit playing games with my heart</h2>
+        <div class="game">
+          <div class="game__hud" aria-live="polite">
+            <span>Hearts caught: <span id="game-score">0</span></span>
+            <span id="game-lives">♥♥♥</span>
+            <span>Best: <span id="game-best">0</span></span>
+          </div>
+          <div class="game__stage">
+            <canvas id="game-canvas" width="640" height="400" aria-label="Catch the falling hearts game"></canvas>
+            <div class="game__overlay" id="game-overlay">
+              <p class="game__result" id="game-result" hidden></p>
+              <button type="button" class="game__start" id="game-start">[ play ]</button>
+              <p class="game__hint">Catch the hearts. Mouse, finger, or ← →</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">M &amp; O · July 10, 2027</footer>
+    </main>
+
+    <div class="texture-fibers" aria-hidden="true"></div>
+
+    <script src="script.js"></script>
+    <script src="knobs.js"></script>
+  </body>
+</html>

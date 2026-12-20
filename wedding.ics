@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//maryam-omar-wedding//EN
+BEGIN:VEVENT
+UID:wedding-20270710@maryam-omar
+DTSTAMP:20261220T000000Z
+DTSTART;TZID=America/New_York:20270710T170000
+DTEND;TZID=America/New_York:20270710T230000
+SUMMARY:Maryam & Omar's Wedding
+LOCATION:The Westin Princeton at Forrestal Village\, 201 Village Blvd\, Princeton\, NJ 08540
+END:VEVENT
+END:VCALENDAR
