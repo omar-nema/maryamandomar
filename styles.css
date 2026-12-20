@@ -41,7 +41,7 @@
   --hero-light: 65%;       /* how much white is mixed into the opening section's background */
   --card-radius: 0px;      /* roundness of the card's corners */
   --card-tint: 30%;        /* how much white is mixed into the card behind the frame */
-  --card-shadow: 1;        /* strength of the card's drop shadow */
+  --card-shadow: 1.6;      /* strength of the card's drop shadow */
   --edge-color: #3f2f6e;
   --edge-accent: #c9a24a;
 
