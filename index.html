@@ -126,7 +126,14 @@
         </button>
 
         <!-- Replies save locally and can silently POST to a Google Form (see GOOGLE_FORM in script.js). -->
+        <div class="rsvp__backdrop" id="rsvp-backdrop" hidden></div>
         <form class="rsvp__form" id="rsvp-form" hidden>
+          <div class="rsvp__sheet-head full">
+            <span class="rsvp__sheet-title">RSVP</span>
+            <button type="button" class="rsvp__close" id="rsvp-close" aria-label="Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            </button>
+          </div>
           <label>
             Your name
             <input name="name" required autocomplete="name" />
@@ -320,25 +327,11 @@
         <dl class="faq">
           <div class="faq__item">
             <dt>What is the dress code?</dt>
-            <dd>Formal. Think suits and long dresses — and comfortable shoes for the dance floor. (PLACEHOLDER)</dd>
+            <dd>The dress code is formal: typically suits or dresses. Feel free to wear cultural attire though.</dd>
           </div>
           <div class="faq__item">
             <dt>What is the nearest airport?</dt>
-            <dd>
-              Newark Liberty (EWR) is about 45 minutes away. Philadelphia (PHL) is about an hour, and Trenton-Mercer
-              (TTN) is the closest at around 25 minutes, with fewer flights.
-            </dd>
-          </div>
-          <div class="faq__item">
-            <dt>Where should I stay?</dt>
-            <dd>
-              We have a room block at The Westin Princeton, the same hotel as the wedding. Booking details coming soon.
-              (PLACEHOLDER)
-            </dd>
-          </div>
-          <div class="faq__item">
-            <dt>Can I bring a plus-one?</dt>
-            <dd>If your invitation includes a guest, their name will be on it. Let us know in your RSVP. (PLACEHOLDER)</dd>
+            <dd>Newark Liberty (EWR) is closest at 45 minutes away, and Philadelphia (PHL) is about an hour away.</dd>
           </div>
           <div class="faq__item">
             <dt>Can I bring my children?</dt>

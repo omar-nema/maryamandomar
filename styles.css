@@ -947,6 +947,122 @@ h2 {
   background: #2c2840;
 }
 
+.rsvp {
+  scroll-margin-top: 88px;
+}
+
+.rsvp__sheet-head,
+.rsvp__backdrop {
+  display: none;
+}
+
+/* Phones: the form opens as a sheet that slides up from the bottom */
+@media (max-width: 640px) {
+  .rsvp__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgb(20 14 40 / 0.4);
+    animation: rsvp-fade 0.25s ease both;
+  }
+
+  .rsvp__backdrop[hidden] {
+    display: none;
+  }
+
+  .rsvp__form {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 61;
+    max-height: 90svh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 0;
+    border-radius: 18px 18px 0 0;
+    padding: 0 22px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 40px rgb(20 14 40 / 0.18);
+    animation: rsvp-slide-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .rsvp__form.is-closing {
+    animation: rsvp-slide-down 0.22s ease-in both;
+  }
+
+  .rsvp__backdrop.is-closing {
+    animation: rsvp-fade 0.22s ease-in reverse both;
+  }
+
+  .rsvp__sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -22px;
+    padding: 18px 22px 12px;
+    background: var(--paper);
+  }
+
+  /* little grab handle */
+  .rsvp__sheet-head::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: var(--lavender);
+  }
+
+  .rsvp__sheet-title {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .rsvp__close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--lavender);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .rsvp__close svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  html.rsvp-sheet-open {
+    overflow: hidden;
+  }
+}
+
+@keyframes rsvp-slide-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+@keyframes rsvp-slide-down {
+  from { transform: none; }
+  to { transform: translateY(100%); }
+}
+
+@keyframes rsvp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .rsvp__thanks {
   background: var(--paper);
   padding: clamp(28px, 3vw, 40px);

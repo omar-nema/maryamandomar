@@ -53,17 +53,18 @@ document.getElementById('print').addEventListener('click', () => window.print())
 // 2. Click ⋮ → "Get pre-filled link", type dummy text into each field, click "Get link".
 // 3. Copy the form ID into actionUrl (ending in /formResponse) and each `entry.XXXXXXX` below.
 const GOOGLE_FORM = {
-  actionUrl: '', // e.g. 'https://docs.google.com/forms/d/e/1FAIpQL.../formResponse'
+  // "Maryam & Omar Wedding RSVP" form; replies land in its Responses tab
+  actionUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSeXGHvXyB_oyRZ89lAfucY6eb7ABmVKM3Fu6xtJTyt6eOG-AQ/formResponse',
   fields: {
-    name: '', // e.g. 'entry.111111111'
-    email: '',
-    attending: '',
-    plusOne: '',
-    plusOneName: '',
-    hasKids: '',
-    kidsNames: '',
-    dietary: '',
-    note: '',
+    name: 'entry.809158672',
+    email: 'entry.1675646156',
+    attending: 'entry.420750257',
+    plusOne: 'entry.1341349090',
+    plusOneName: 'entry.457962277',
+    hasKids: 'entry.1850646556',
+    kidsNames: 'entry.808909605',
+    dietary: 'entry.418630876',
+    note: 'entry.1085799513',
   },
 }
 
@@ -143,10 +144,57 @@ function showThanks(reply) {
 
 rsvpForm.addEventListener('change', syncRsvpFields)
 
+const rsvpSection = document.getElementById('rsvp')
+const rsvpBackdrop = document.getElementById('rsvp-backdrop')
+const phoneQuery = window.matchMedia('(max-width: 640px)')
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+function openRsvp() {
+  rsvpForm.hidden = false
+  rsvpToggle.setAttribute('aria-expanded', 'true')
+  if (phoneQuery.matches) {
+    // phones: a sheet that slides up from the bottom
+    rsvpBackdrop.hidden = false
+    document.documentElement.classList.add('rsvp-sheet-open')
+    rsvpForm.scrollTop = 0
+  } else {
+    // larger screens: bring the form into view below the navigation bar
+    rsvpSection.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' })
+  }
+  rsvpForm.elements.name.focus({ preventScroll: true })
+}
+
+function closeRsvp({ animate = true } = {}) {
+  rsvpToggle.setAttribute('aria-expanded', 'false')
+  document.documentElement.classList.remove('rsvp-sheet-open')
+  const finish = () => {
+    rsvpForm.hidden = true
+    rsvpBackdrop.hidden = true
+    rsvpForm.classList.remove('is-closing')
+    rsvpBackdrop.classList.remove('is-closing')
+  }
+  if (animate && phoneQuery.matches && !reduceMotion.matches && !rsvpForm.hidden) {
+    rsvpForm.classList.add('is-closing')
+    rsvpBackdrop.classList.add('is-closing')
+    rsvpForm.addEventListener('animationend', finish, { once: true })
+  } else {
+    finish()
+  }
+}
+
 rsvpToggle.addEventListener('click', () => {
-  const open = rsvpForm.hidden
-  rsvpForm.hidden = !open
-  rsvpToggle.setAttribute('aria-expanded', String(open))
+  if (rsvpForm.hidden) openRsvp()
+  else closeRsvp()
+})
+document.getElementById('rsvp-close').addEventListener('click', () => closeRsvp())
+rsvpBackdrop.addEventListener('click', () => closeRsvp())
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !rsvpForm.hidden && phoneQuery.matches) closeRsvp()
+})
+// leaving phone size with the sheet open: drop the sheet-only state
+phoneQuery.addEventListener('change', () => {
+  rsvpBackdrop.hidden = true
+  document.documentElement.classList.remove('rsvp-sheet-open')
 })
 
 rsvpForm.addEventListener('submit', async (e) => {
@@ -179,7 +227,9 @@ rsvpForm.addEventListener('submit', async (e) => {
   }
 
   localStorage.setItem(RSVP_KEY, JSON.stringify(reply))
+  closeRsvp({ animate: false })
   showThanks(reply)
+  rsvpSection.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' })
 })
 
 document.getElementById('rsvp-change').addEventListener('click', () => {
@@ -188,8 +238,7 @@ document.getElementById('rsvp-change').addEventListener('click', () => {
   localStorage.removeItem(RSVP_KEY)
   rsvpThanks.hidden = true
   rsvpToggle.hidden = false
-  rsvpForm.hidden = false
-  rsvpToggle.setAttribute('aria-expanded', 'true')
+  openRsvp()
 })
 
 syncRsvpFields()
